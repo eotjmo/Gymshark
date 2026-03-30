@@ -6,16 +6,36 @@
     <title>Gymshark | Official Shop</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<header class="flex bg-white flex p-[16px] shadow-lg">
-        <!-- <nav id="header-logo" class="flex size-20"> -->
+<header class="grid grid-rows-5">
+        <span id="header-first-list" class="bg-gray-100 grid row-span-2 grid-cols-3">
+          <div></div>
+          <div id="header-promo" class="flex justify-center items-center">
+            <h2 id="header-promo-text" class="text-[10px]">Get 10% off your first order when you sign up to our emails ✉️</h2>
+            <!-- Get 10% off your first order when you sign up to our emails ✉️ -->
+             <!-- 15% Student Discount ‍🎓 -->
+          </div>
+          <div></div>
+        </span>
+        <nav id="header-main-list" class="row-span-3 grid grid-cols-3 gap-6 bg-white p-[16px] shadow-lg">
 
-          <nav id="header-category-list" class="flex justify-start">
-            
+          <nav id="header-category-list" class="grid grid-cols-4 gap-1">
+            <span id="header-category-women" class="flex justify-center items-center">
+              <h2 class="text-xs">Women</h2>
+            </span>
+            <span id="header-category-women" class="flex justify-center items-center">
+              <h2 class="text-xs">Men</h2>
+            </span>
+            <span id="header-category-women" class="flex justify-center items-center">
+              <h2 class="text-xs">Accessories</h2>
+            </span>
+            <span id="header-category-best" class="flex justify-center items-center">
+              <h2 class="text-xs">Best Sellers</h2>
+            </span>
           </nav>
 
-          <nav id="header-logo" class="flex bg-white flex justify-center">
+          <nav id="header-logo" class="flex justify-center bg-white">
           <!-- GYMSHARK LOGO -->
-            <svg class="flex size-20 w-32" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="773.3803429178398" height="129.3024847550638" viewBox="0 0 756.34796 126.4793" version="1.1" id="svg875" inkscape:version="0.92.3 (2405546, 2018-03-11)" sodipodi:docname="Gymshark.svg">
+            <svg class="size-8 w-24" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="773.3803429178398" height="129.3024847550638" viewBox="0 0 756.34796 126.4793" version="1.1" id="svg875" inkscape:version="0.92.3 (2405546, 2018-03-11)" sodipodi:docname="Gymshark.svg">
               <defs id="defs869"/>
               <sodipodi:namedview id="base" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:pageopacity="0.0" inkscape:pageshadow="2" inkscape:zoom="0.35" inkscape:cx="1462.1761" inkscape:cy="-86.698277" inkscape:document-units="mm" inkscape:current-layer="layer1" showgrid="false" inkscape:window-width="1920" inkscape:window-height="1013" inkscape:window-x="-9" inkscape:window-y="-9" inkscape:window-maximized="1"/>
               <metadata id="metadata872">
@@ -44,10 +64,12 @@
             </g>
             </g>
           </svg>
-
+          </nav>
         <!-- <div class="bg-blue-900 flex flex-row flex flex-row p-[16px]" id="header-player-meta"> -->
         </nav>
-    </div>
+        <div id="header-desktop-actions" class="">
+
+        </div>
 </header>
 <body>
 </body>
