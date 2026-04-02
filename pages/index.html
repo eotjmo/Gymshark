@@ -6,7 +6,7 @@
     <title>Gymshark | Official Store</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-    <body>
+    <body class="flex flex-col min-h-screen">
       <header class="grid grid-rows-5">
         <span id="header-first-list" class="bg-gray-100 grid row-span-2 grid-cols-3">
           <div></div>
@@ -128,7 +128,7 @@
           </div>
         </nav>
       </header>
-      <main>
+      <main class="flex-grow">
         <section id="banner-promo-video" class="relative w-full h-[80vh] flex items-end justify-center overflow-hidden bg-black" >
           <iframe 
           class="absolute inset-0 w-full h-full scale-[1.5] pointer-events-none z-0" 
@@ -151,12 +151,58 @@
           </div>
          </div>
         </section>
+        <div id="main-carousel" class="">
+
+          <h1>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as</h1>
+        </div>
 
         <div id="promo-items-block">
           <section id="promo-items-carousel">
           <!-- <img src="../images/banners/banner-onyx.jpeg"> -->
         </section>
         </div>
+      <hr class="w-full border-t border-gray-300 mt-4 mb-0" />
       </main>
-  </body>
+
+      
+      <footer class="bg-white py-10 mt-auto border-t border-gray-200">
+        <div class="flex justify-center max-w-screen-xl mx-auto px-4">
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-10 justify-center max-w-2xl mx-auto">
+      
+            <section id="footer-help">
+              <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase">HELP</h3>
+              <div class="flex flex-col gap-2 text-gray-500 font-bold text-[10px]">
+                <a href="#" class="hover:text-black transition-colors">FAQ</a>
+                <a href="#" class="hover:text-black transition-colors">Delivery Information</a>
+                <a href="#" class="hover:text-black transition-colors">Returns Policy</a>
+                <a href="#" class="hover:text-black transition-colors">Make A Return</a>
+                <a href="#" class="hover:text-black transition-colors">Orders</a>
+                <a href="#" class="hover:text-black transition-colors">Submit a Fake</a>
+              </div>
+            </section>
+
+            <section id="footer-myaccount">     
+              <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase">MY ACCOUNT</h3>
+              <div class="flex flex-col gap-2 text-gray-500 font-bold text-[10px]">
+                <a href="#" class="hover:text-black transition-colors">Login</a>
+                <a href="#" class="hover:text-black transition-colors">Register</a>
+              </div>
+            </section>
+
+            <section id="footer-pages">
+              <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase">PAGES</h3>
+              <div class="flex flex-col gap-2 text-gray-500 font-bold text-[10px]"> 
+                <a href="#" class="hover:text-black transition-colors">Gymshark Central</a>
+                <a href="#" class="hover:text-black transition-colors">Gymshark Loyalty</a>
+                <a href="#" class="hover:text-black transition-colors">Careers</a>
+                <a href="#" class="hover:text-black transition-colors">About Us</a>
+                <a href="#" class="hover:text-black transition-colors">Student Discount</a>
+                <a href="#" class="hover:text-black transition-colors">Training App</a>
+                <a href="#" class="hover:text-black transition-colors">Factory List</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </footer>
+    </body>
 </html>
