@@ -7,25 +7,22 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
     <body class="flex flex-col min-h-screen">
-      <header class="grid grid-rows-5">
-        <span id="header-first-list" class="bg-gray-100 grid row-span-2 grid-cols-3">
+      <header class="sticky top-0 z-50 bg-white w-full flex flex-col">
+        <div id="header-first-list" class="bg-gray-100 grid grid-cols-3 h-[40px] transition-all duration-300 overflow-hidden opacity-100">
           <div></div>
-          <div id="header-promo" class="flex justify-center items-center">
+          <div id="header-promo" class="flex justify-center items-center h-full">
             <h2 id="header-promo-text" class="text-[10px]">Get 10% off your first order when you sign up to our emails ✉️</h2>
-            <!-- Get 10% off your first order when you sign up to our emails ✉️ -->
-             <!-- 15% Student Discount ‍🎓 -->
           </div>
           <div></div>
-        </span>
-        <nav id="header-main-list" class="row-span-3 grid grid-cols-3 gap-6 bg-white p-[16px] shadow-lg">
-
-          <nav id="header-category-list" class="flex flex-row gap-6">
-            <span id="header-category-women" class="flex justify-center items-center ml-5">
-              <a href=""><h2 class="text-xs">Women</h2></a>
-            </span>
-            <span id="header-category-men" class="flex justify-center items-center">
-              <a href=""><h2 class="text-xs">Men</h2></a>
-            </span>
+        </div>
+       <nav id="header-main-list" class="grid grid-cols-3 gap-6 bg-white p-[16px] shadow-lg">
+        <nav id="header-category-list" class="flex flex-row gap-6">
+          <span id="header-category-women" class="flex justify-center items-center ml-5">
+            <a href=""><h2 class="text-xs">Women</h2></a>
+          </span>
+          <span id="header-category-men" class="flex justify-center items-center">
+            <a href=""><h2 class="text-xs">Men</h2></a>
+          </span>
             <span id="header-category-accessories" class="flex justify-center items-center">
               <a href=""><h2 class="text-xs">Accessories</h2></a>
             </span>
@@ -153,7 +150,9 @@
         </section>
         <div id="main-carousel" class="">
 
-          <h1>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as<br>as</h1>
+          <h1><br><br><br><br><br>
+          <br><br><br><br><br><br>
+        </h1>
         </div>
 
         <div id="promo-items-block">
@@ -203,6 +202,30 @@
             </section>
           </div>
         </div>
+
+        <div id="footer-middle" class="flex flex-row flex-wrap mt-10 justify-between">
+          <div id="footer-cards-list" class="flex flex-row flex-wrap ml-5 gap-1 justify-start" >
+            <a id="icon-visa-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-visa.svg"></a>
+            <a id="icon-mastercard-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-mastercard.svg"></a>
+            <a id="icon-paypal-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-paypal-card.svg"></a>
+            <a id="icon-applepay-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-applepay-card.svg"></a>
+          </div>
+          <div id="footer-contacts" class="flex flex-row mr-5 gap-1">
+            <a id="icon-x-social" href="">
+              <img class="size-7" src="../images/footer/social-media-icons/icon-x.svg">
+            </a>
+            <a id="icon-instagram-social" href="">
+              <img class="size-7" src="../images/footer/social-media-icons/icon-instagram.svg">
+            </a>
+            <a id="icon-youtube-social" href="">
+              <img class="size-7" src="../images/footer/social-media-icons/icon-youtube.svg">
+            </a>
+            <a id="icon-facebook-social" href="">
+              <img class="size-7" src="../images/footer/social-media-icons/icon-facebook.svg">
+            </a>
+          </div>
+        </div>
       </footer>
     </body>
+    <script src="../script/main.js"></script>
 </html>

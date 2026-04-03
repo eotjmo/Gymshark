@@ -1,0 +1,17 @@
+
+const promoHeader = document.getElementById('header-first-list');
+
+// HEADER SCROLLING ANIMATION
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        promoHeader.classList.remove('h-[40px]', 'opacity-100')
+        promoHeader.classList.add('h-0', 'opacity-0', 'py-0');
+        console.log('hi')
+    } else {
+        promoHeader.classList.remove('h-0', 'opacity-0', 'py-0');
+        promoHeader.classList.add('h-[40px]', 'opacity-100')
+        console.log('hello')
+    }
+})
+
