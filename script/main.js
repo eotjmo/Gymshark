@@ -15,3 +15,14 @@ window.addEventListener('scroll', () => {
     }
 })
 
+// SWIPERS
+
+const swiper = new swiper('.mySwiper', {
+    slidesPerView: 4,
+    spaceBetween: 20,
+
+    navigation: {
+        prevEl:'.wrapper-arrivals-prev',
+        nextEl:'.wrapper-arrivals-next'
+    }
+});

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gymshark | Official Store</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../node_modules/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 </head>
     <body class="flex flex-col min-h-screen">
       <header class="sticky top-0 z-50 bg-white w-full flex flex-col">
@@ -148,19 +150,52 @@
           </div>
          </div>
         </section>
-        <div id="main-carousel" class="">
 
-          <h1><br><br><br><br><br>
-          <br><br><br><br><br><br>
-        </h1>
+        
+      <div id="promo-items-block" class="px-5 py-10 max-w-screen-xl mx-auto">
+        <div class="flex justify-between mb-[30px]">
+          <section class="flex items-center gap-2">
+            <h2 class="text-2xl font-bold">NEW ARRIVALS</h2>
+            <a href="" class=""><h4 class="text-sm font-bold decoration-solid underline">View All</h4></a>
+          </section>
+          <section class="flex gap-3">
+            <!-- BUTTONS for wrapper scrolling HERE -->
+             <div class="wrapper-arrivals-prev">
+              <button class="cursor-pointer text-white bg-black rounded-full hover:bg-gray-200 hover:text-black transition duration-500 size-8 items-center justify-center">&lt;</button>
+            </div>
+             <div class="wrapper-arrivals-next ">
+              <button class="cursor-pointer text-white bg-black rounded-full hover:bg-gray-200 hover:text-black transition duration-500 size-8 items-center justify-center">&gt;</button>
+            </div>
+          </section>
         </div>
 
-        <div id="promo-items-block">
-          <section id="promo-items-carousel">
-          <!-- <img src="../images/banners/banner-onyx.jpeg"> -->
-        </section>
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper ">
+            <!-- grid grid-cols-4 gap-5 -->
+    
+            <div class="swiper-slide bg-gray-200 h-64 flex items-center justify-center">Товар 1
+            </div>
+
+            <div class="swiper-slide bg-gray-300 h-64 flex items-center justify-center">Товар 2
+            </div>
+
+            <div class="swiper-slide bg-gray-400 h-64 flex items-center justify-center">Товар 3
+            </div>
+
+            <div class="swiper-slide bg-gray-400 h-64 flex items-center justify-center">Товар 4
+            </div>
+
+            <div class="swiper-slide bg-gray-400 h-64 flex items-center justify-center">Товар 5
+            </div>
+
+            <div class="swiper-slide bg-gray-400 h-64 flex items-center justify-center">Товар 6
+            </div>
+    
+          </div>
         </div>
-      <hr class="w-full border-t border-gray-300 mt-4 mb-0" />
+      </div>
+
+        <hr class="w-full border-t border-gray-300 mt-4 mb-0" />
       </main>
 
       
@@ -240,5 +275,8 @@
         </div>
       </footer>
     </body>
+
     <script src="../script/main.js"></script>
+    <script src="../node_modules/swiper/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 </html>
