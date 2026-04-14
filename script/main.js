@@ -26,3 +26,14 @@ const swiper = new Swiper('.mySwiper', {
         nextEl:'.wrapper-arrivals-next'
     }
 });
+
+
+// PRODUCTS
+async function loadProducts() {
+    const response = await fetch('../database/products.json');
+    console.log(response);
+    const products = response.json();
+    console.log(products);
+}
+
+loadProducts();
