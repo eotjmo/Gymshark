@@ -4,18 +4,61 @@ const promoHeader = document.getElementById('header-first-list');
 // HEADER SCROLLING ANIMATION
 
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
+    if (window.scrollY > 600) {
         promoHeader.classList.remove('h-[40px]', 'opacity-100')
         promoHeader.classList.add('h-0', 'opacity-0', 'py-0');
         console.log('hi')
     } else {
         promoHeader.classList.remove('h-0', 'opacity-0', 'py-0');
-        promoHeader.classList.add('h-[40px]', 'opacity-100')
+        promoHeader.classList.add('h-[40px]', 'opacity-300')
         console.log('hello')
     }
 })
 
 // SWIPERS
+
+
+// PRODUCTS
+function renderCollection(products, collectionName, containerSelector) {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+
+    container.innerHTML = ''; 
+
+    products.forEach(product => {
+        if (product.collection.includes(collectionName)) {
+            const cardHTML = `
+            <div class="swiper-slide">
+                <div class="product-card">
+                    <img src="${product.mainImage}" alt="${product.name}">
+                    <div class="flex justify-between p-1 mt-2"> 
+                        <div>
+                            <h3 class="text-s uppercase font-bold">${product.name}</h3>
+                            <h3 class="text-xs text-gray-800">${product.style}</h3>
+                            <p class="text-xs font-bold">US$${product.price}</p>
+                        </div>
+                        <div>
+                            <h3 class="flex text-xs font-bold">
+                                <img src="../images/icons/rate.svg" class="w-4" alt="rate">
+                                ${product.rate}
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+            
+            container.insertAdjacentHTML('beforeend', cardHTML);
+        }
+    });
+}
+
+async function loadProducts() {
+    const response = await fetch('../database/products.json');
+    const products = await response.json();
+    renderCollection(products, "New Arrivals", ".swiper-wrapper");
+    initSwiper(); 
+}
+
 
 const swiper = new Swiper('.mySwiper', {
     slidesPerView: 4,
@@ -26,14 +69,5 @@ const swiper = new Swiper('.mySwiper', {
         nextEl:'.wrapper-arrivals-next'
     }
 });
-
-
-// PRODUCTS
-async function loadProducts() {
-    const response = await fetch('../database/products.json');
-    console.log(response);
-    const products = response.json();
-    console.log(products);
-}
 
 loadProducts();

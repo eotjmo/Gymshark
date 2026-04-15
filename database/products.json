@@ -6,6 +6,75 @@
         "colors": ["Black", "White"],
         "sizes": ["S", "M", "L", "XL"],
         "price": 20,
+        "rate": 4.8,
+        "collection": ["Best Sellers", "New Arrivals"],
+        "mainImage": "../images/products/1/mainImage/1.webp",
+        "gallery": [
+            "../images/products/1/gallery/1.webp",
+            "../images/products/1/gallery/2.webp",
+            "../images/products/1/gallery/3.webp"
+        ],
+        "description": ""
+    },
+    {
+        "id": 2,
+        "name": "Charge T-Shirt",
+        "style": "T-shirt",
+        "colors": ["Black", "White"],
+        "sizes": ["S", "M", "L", "XL"],
+        "price": 40,
+        "rate": 4.8,
+        "collection": ["Best Sellers", "New Arrivals"],
+        "mainImage": "../images/products/2/mainImage/1.webp",
+        "gallery": [
+            "../images/products/1/gallery/1.webp",
+            "../images/products/1/gallery/2.webp",
+            "../images/products/1/gallery/3.webp"
+        ],
+        "description": ""
+    },
+    {
+        "id": 3,
+        "name": "Ribbed Tank 1PK",
+        "style": "T-shirt",
+        "colors": ["Black", "White"],
+        "sizes": ["S", "M", "L", "XL"],
+        "price": 20,
+        "rate": 4.9,
+        "collection": ["Best Sellers", "New Arrivals"],
+        "mainImage": "../images/products/1/mainImage/1.webp",
+        "gallery": [
+            "../images/products/1/gallery/1.webp",
+            "../images/products/1/gallery/2.webp",
+            "../images/products/1/gallery/3.webp"
+        ],
+        "description": ""
+    },
+    {
+        "id": 4,
+        "name": "Ribbed Tank 1PK",
+        "style": "T-shirt",
+        "colors": ["Black", "White"],
+        "sizes": ["S", "M", "L", "XL"],
+        "price": 20,
+        "rate": 4.9,
+        "collection": ["Best Sellers", "New Arrivals"],
+        "mainImage": "../images/products/1/mainImage/1.webp",
+        "gallery": [
+            "../images/products/1/gallery/1.webp",
+            "../images/products/1/gallery/2.webp",
+            "../images/products/1/gallery/3.webp"
+        ],
+        "description": ""
+    }
+    ,
+    {
+        "id": 5,
+        "name": "Ribbed Tank 1PK",
+        "style": "T-shirt",
+        "colors": ["Black", "White"],
+        "sizes": ["S", "M", "L", "XL"],
+        "price": 20,
         "rate": 4.9,
         "collection": ["Best Sellers", "New Arrivals"],
         "mainImage": "../images/products/1/mainImage/1.webp",
