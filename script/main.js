@@ -15,6 +15,25 @@ window.addEventListener('scroll', () => {
     }
 })
 
+// TRIGGERS FOR HEADER CATEGORIES
+
+const headerCategoryWoman = document.getElementById('header-category-women');
+// header-categories-close-modal
+const headerCategoriesModal = document.getElementById('header-categories-modal');
+const headerCategoriesModalToClose = document.getElementById('header-categories-close-modal');
+
+headerCategoryWoman.addEventListener('mouseenter', () => {
+    console.log('women')
+    // const headerCategoriesModal = document.getElementById('header-categories-modal');
+    headerCategoriesModal.classList.remove('invisible')
+});
+
+headerCategoriesModalToClose.addEventListener('mouseenter', () => {
+    console.log('Modal is close!')
+    // const headerCategoriesModal = document.getElementById('header-categories-modal');
+    headerCategoriesModal.classList.add('invisible')
+});
+    
 // SWIPERS
 
 

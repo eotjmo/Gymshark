@@ -17,7 +17,7 @@
           </div>
           <div></div>
         </div>
-       <nav id="header-main-list" class="grid grid-cols-3 gap-6 bg-white p-[16px] shadow-lg">
+       <nav id="header-main-list" class="grid grid-cols-3 gap-6 bg-white p-[16px] ">
         <nav id="header-category-list" class="flex flex-row gap-6">
           <span id="header-category-women" class="flex justify-center items-center ml-5">
             <a href=""><h2 class="text-xs">Women</h2></a>
@@ -128,6 +128,15 @@
         </nav>
       </header>
       <main class="flex-grow">
+
+        <!-- MODAL WINDOW FOR CATEGORIES -->
+
+        <div id="header-categories-modal" class="absolute grid grid-rows-[60%_40%] z-20 w-full h-full invisible">
+          <div class="gap-6 bg-white p-10 shadow-lg w-full"></div>
+          <div id="header-categories-close-modal" class="bg-black p-10 opacity-75 blur-xs w-full"></div>
+        </div>
+        
+
         <section id="banner-promo-video" class="relative w-full h-[80vh] flex items-end justify-center overflow-hidden bg-black" >
           <iframe 
           class="absolute inset-0 w-full h-full scale-[1.5] pointer-events-none z-0" 
