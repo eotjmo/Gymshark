@@ -13,25 +13,25 @@
         <div id="header-first-list" class="bg-gray-100 grid grid-cols-3 h-[40px] transition-all duration-300 overflow-hidden opacity-100">
           <div></div>
           <div id="header-promo" class="flex justify-center items-center h-full">
-            <h2 id="header-promo-text" class="text-[10px]">Get 10% off your first order when you sign up to our emails ✉️</h2>
+            <a href=""><h2 id="header-promo-text" class="text-[10px]">Get 10% off your first order when you sign up to our emails ✉️</h2></a>
           </div>
           <div></div>
         </div>
        <nav id="header-main-list" class="grid grid-cols-3 gap-6 bg-white p-[16px] ">
         <nav id="header-category-list" class="flex flex-row gap-6">
-          <span id="header-category-women" class="flex justify-center items-center ml-5">
-            <a href=""><h2 class="text-xs">Women</h2></a>
+          <span class="flex justify-center items-center ml-5">
+            <a href="#" data-category="women" class="nav-link"><h2 class="text-xs">Women</h2></a>
           </span>
-          <span id="header-category-men" class="flex justify-center items-center">
-            <a href=""><h2 class="text-xs">Men</h2></a>
+          <span class="flex justify-center items-center">
+            <a href="#" data-category="men" class="nav-link"><h2 class="text-xs">Men</h2></a>
           </span>
-            <span id="header-category-accessories" class="flex justify-center items-center">
-              <a href=""><h2 class="text-xs">Accessories</h2></a>
-            </span>
-            <span id="header-category-best" class="flex justify-center items-center">
-              <a href=""><h2 class="text-xs">Best Sellers</h2></a>
-            </span>
-          </nav>
+          <span class="flex justify-center items-center">
+            <a href="#" data-category="accessories" class="nav-link"><h2 class="text-xs">Accessories</h2></a>
+          </span>
+          <span class="flex justify-center items-center">
+            <a href="#" data-category="sale" class="nav-link"><h2 class="text-xs text-red-500">Sale</h2></a>
+          </span>
+        </nav>
 
           <nav id="header-logo" class="flex items-center justify-center bg-white">
           <!-- GYMSHARK LOGO -->
@@ -83,7 +83,7 @@
                 -311 641 80 1393 792 1521 116 21 312 12 435 -20z"/>
               </g>
             </svg></i>
-            <h3 class="text-xs  text-gray-500">What are you looking for today?</h3>
+            <h3 class="text-xs text-gray-500">What are you looking for today?</h3>
           </button>
             <a href="" id="header-likes">
             <i id="header-likes-logo">
@@ -131,9 +131,30 @@
 
         <!-- MODAL WINDOW FOR CATEGORIES -->
 
-        <div id="header-categories-modal" class="absolute grid grid-rows-[60%_40%] z-20 w-full h-full invisible">
-          <div class="gap-6 bg-white p-10 shadow-lg w-full"></div>
-          <div id="header-categories-close-modal" class="bg-black p-10 opacity-75 blur-xs w-full"></div>
+        <div id="header-categories-modal" class="fixed grid grid-rows-[60%_40%] z-20 w-screen h-screen invisible duration-100">
+          <section id="categories-modal-window" class="gap-6 bg-white p-10 shadow-lg w-screen flex justify-between">
+            <section id="category-selector-section" class="grid grid-cols-2 gap-20">
+            <ul class="">
+              <li class="mb-[10px]"><h2 class="uppercase text-gray-400 font-bold text-xs">Trending</h2></li>
+              <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">Running</h2></a></li>
+              <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">Best Sellers</h2></a></li>
+              <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">New Products Drops</h2></a></li>
+              <!-- <li class="py-1"><a href=""><h2 class="text-xs font-bold">Gym Jackets</h2></a></li> -->
+            </ul>
+            <ul class="">
+              <li class="mb-[10px]"><h2 class="uppercase text-gray-400 font-bold text-xs">Products</h2></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">T-Shirt & Tops</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Shorts</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Pants</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Gym Jackets</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">BodySuits</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Underwear & Basics</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">All Socks</h2></a></li>
+            </ul>
+            </section>
+          </section>
+
+          <div id="header-categories-close-modal" class="bg-black p-10 duration-100 opacity-75 blur-xs w-screen "></div>
         </div>
         
 
@@ -178,7 +199,7 @@
           </section>
         </div>
 
-        <div class="swiper mySwiper">
+        <div class="swiper newArrivalsSwiper">
           <div class="swiper-wrapper ">
             <!-- grid grid-cols-4 gap-5 -->
     

@@ -7,37 +7,73 @@ window.addEventListener('scroll', () => {
     if (window.scrollY > 600) {
         promoHeader.classList.remove('h-[40px]', 'opacity-100')
         promoHeader.classList.add('h-0', 'opacity-0', 'py-0');
-        console.log('hi')
     } else {
         promoHeader.classList.remove('h-0', 'opacity-0', 'py-0');
         promoHeader.classList.add('h-[40px]', 'opacity-300')
-        console.log('hello')
     }
 })
 
 // TRIGGERS FOR HEADER CATEGORIES
 
-const headerCategoryWoman = document.getElementById('header-category-women');
-// header-categories-close-modal
-const headerCategoriesModal = document.getElementById('header-categories-modal');
-const headerCategoriesModalToClose = document.getElementById('header-categories-close-modal');
+const categoryTriggers = document.querySelectorAll('[data-category]');
+const modal = document.getElementById('header-categories-modal');
+const modalContent = document.getElementById('categories-modal-window');
+const closeZone = document.getElementById('header-categories-close-modal');
 
-headerCategoryWoman.addEventListener('mouseenter', () => {
-    console.log('women')
-    // const headerCategoriesModal = document.getElementById('header-categories-modal');
-    headerCategoriesModal.classList.remove('invisible')
+async function loadCategories() {
+    const categoriesResponse = await fetch ('../database/categories.json');
+    const categories = await categoriesResponse.json();
+        console.log(categories);
+    return categories;
+}
+
+
+let menuTimer;
+
+async function updateModalContent(category) {
+    modalContent.innerHTML = `<h2 class="uppercase font-bold">Category: ${category}</h2>`;
+    const toggleCategory = categories.find(category);
+    console.log('toggleCategory:', toggleCategory)
+};
+
+// 3. Основная логика
+const openMenu = (e) => {
+    clearTimeout(menuTimer);
+    const category = e.currentTarget.getAttribute('data-category');
+    
+    console.log('Opening:', category);
+    updateModalContent(category);
+    
+    modal.classList.remove('invisible');
+};
+
+const closeMenu = () => {
+    menuTimer = setTimeout(() => {
+        modal.classList.add('invisible');
+    }, 200);
+};
+
+categoryTriggers.forEach(trigger => {
+    trigger.addEventListener('mouseenter', openMenu);
+    trigger.addEventListener('mouseleave', closeMenu);
 });
 
-headerCategoriesModalToClose.addEventListener('mouseenter', () => {
-    console.log('Modal is close!')
-    // const headerCategoriesModal = document.getElementById('header-categories-modal');
-    headerCategoriesModal.classList.add('invisible')
+modal.addEventListener('mouseenter', () => clearTimeout(menuTimer));
+modal.addEventListener('mouseleave', closeMenu);
+
+closeZone.addEventListener('mouseenter', () => {
+    modal.classList.add('invisible');
 });
     
 // SWIPERS
 
 
 // PRODUCTS
+
+function createSlug(text) {
+    return text.toString().toLowerCase().trim().replace(/\s+/g, '-');
+}
+
 function renderCollection(products, collectionName, containerSelector) {
     const container = document.querySelector(containerSelector);
     if (!container) return;
@@ -49,7 +85,8 @@ function renderCollection(products, collectionName, containerSelector) {
             const cardHTML = `
             <div class="swiper-slide">
                 <div class="product-card">
-                    <img src="${product.mainImage}" alt="${product.name}">
+                    <a href="products.html?id=${product.id}&slug=${createSlug(product.name)}"><img src="${product.mainImage}" alt="${product.name}"></a>
+                    
                     <div class="flex justify-between p-1 mt-2"> 
                         <div>
                             <h3 class="text-s uppercase font-bold">${product.name}</h3>
@@ -75,11 +112,11 @@ async function loadProducts() {
     const response = await fetch('../database/products.json');
     const products = await response.json();
     renderCollection(products, "New Arrivals", ".swiper-wrapper");
-    initSwiper(); 
+    // initSwiper(); 
 }
 
 
-const swiper = new Swiper('.mySwiper', {
+const swiper = new Swiper('.newArrivalsSwiper', {
     slidesPerView: 4,
     spaceBetween: 20,
 
@@ -89,4 +126,6 @@ const swiper = new Swiper('.mySwiper', {
     }
 });
 
+loadCategories()
 loadProducts();
+createSlug('HELLOwoR ld');

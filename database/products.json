@@ -2,6 +2,7 @@
     {
         "id": 1,
         "name": "Ribbed Tank 1PK",
+        "category": "Men",
         "style": "T-shirt",
         "colors": ["Black", "White"],
         "sizes": ["S", "M", "L", "XL"],
@@ -19,6 +20,7 @@
     {
         "id": 2,
         "name": "Charge T-Shirt",
+        "category": "Men",
         "style": "T-shirt",
         "colors": ["Black", "White"],
         "sizes": ["S", "M", "L", "XL"],
@@ -36,11 +38,12 @@
     {
         "id": 3,
         "name": "Ribbed Tank 1PK",
+        "category": "Men",
         "style": "T-shirt",
         "colors": ["Black", "White"],
         "sizes": ["S", "M", "L", "XL"],
         "price": 20,
-        "rate": 4.9,
+        "rate": 4.8,
         "collection": ["Best Sellers", "New Arrivals"],
         "mainImage": "../images/products/1/mainImage/1.webp",
         "gallery": [
@@ -52,30 +55,31 @@
     },
     {
         "id": 4,
-        "name": "Ribbed Tank 1PK",
+        "name": "Charge T-Shirt",
+        "category": "Men",
         "style": "T-shirt",
         "colors": ["Black", "White"],
         "sizes": ["S", "M", "L", "XL"],
-        "price": 20,
-        "rate": 4.9,
+        "price": 40,
+        "rate": 4.8,
         "collection": ["Best Sellers", "New Arrivals"],
-        "mainImage": "../images/products/1/mainImage/1.webp",
+        "mainImage": "../images/products/2/mainImage/1.webp",
         "gallery": [
             "../images/products/1/gallery/1.webp",
             "../images/products/1/gallery/2.webp",
             "../images/products/1/gallery/3.webp"
         ],
         "description": ""
-    }
-    ,
+    },
     {
         "id": 5,
         "name": "Ribbed Tank 1PK",
+        "category": "Men",
         "style": "T-shirt",
         "colors": ["Black", "White"],
         "sizes": ["S", "M", "L", "XL"],
         "price": 20,
-        "rate": 4.9,
+        "rate": 4.8,
         "collection": ["Best Sellers", "New Arrivals"],
         "mainImage": "../images/products/1/mainImage/1.webp",
         "gallery": [
