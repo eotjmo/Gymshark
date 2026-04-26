@@ -15,14 +15,19 @@ window.addEventListener('scroll', () => {
 
 // TRIGGERS FOR HEADER CATEGORIES
 
+let allCategories = [];
+
+let categories;
 const categoryTriggers = document.querySelectorAll('[data-category]');
 const modal = document.getElementById('header-categories-modal');
 const modalContent = document.getElementById('categories-modal-window');
+const modalSelectorFirst = document.getElementById(`category-selector-first`);
+const modalSelectorSecond = document.getElementById(`category-selector-second`);
 const closeZone = document.getElementById('header-categories-close-modal');
 
 async function loadCategories() {
     const categoriesResponse = await fetch ('../database/categories.json');
-    const categories = await categoriesResponse.json();
+    categories = await categoriesResponse.json();
         console.log(categories);
     return categories;
 }
@@ -31,12 +36,41 @@ async function loadCategories() {
 let menuTimer;
 
 async function updateModalContent(category) {
-    modalContent.innerHTML = `<h2 class="uppercase font-bold">Category: ${category}</h2>`;
-    const toggleCategory = categories.find(category);
-    console.log('toggleCategory:', toggleCategory)
+
+    const categoryID = categories.find(item => item.id === category);
+    const allKeys = Object.keys(categoryID.categories);
+    const firstKey = allKeys[0];
+    const secondKey = allKeys[1];
+
+    const firstItems = categoryID.categories[allKeys[0]].map(element => {
+        const items = categoryID.categories[allKeys[0]];
+        const listHTML = items.map(itemName => {
+            return `<li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">${itemName}</h2></a></li>`
+        }).join(``);
+        return `
+        <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">${firstKey}</h2>
+        <ul>${listHTML}</ul>
+        `;
+    }).join('');
+
+    const secondItems = categoryID.categories[allKeys[0]].map(element => {
+        const items = categoryID.categories[allKeys[0]];
+        const listHTML = items.map(itemName => {
+            return `<li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">${itemName}</h2></a></li>`
+        }).join(``);
+        return `
+        <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">${secondKey}</h2>
+        <ul>${listHTML}</ul>
+        `;
+    }).join('');
+
+
+    modalSelectorFirst.innerHTML = `${firstItems}`;
+    modalSelectorSecond.innerHTML = `${secondItems};`
+
+    console.log('toggle Category:', categoryID)
 };
 
-// 3. Основная логика
 const openMenu = (e) => {
     clearTimeout(menuTimer);
     const category = e.currentTarget.getAttribute('data-category');
@@ -64,9 +98,6 @@ modal.addEventListener('mouseleave', closeMenu);
 closeZone.addEventListener('mouseenter', () => {
     modal.classList.add('invisible');
 });
-    
-// SWIPERS
-
 
 // PRODUCTS
 

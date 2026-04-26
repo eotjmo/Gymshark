@@ -3,10 +3,14 @@
         "id": "women",
         "categories": {
             "trending": ["Running", "Best Sellers", "New Products Drops"],
-            "products": ["T-Shirt & Tops", "T-Shirt & Tops", "Gym Jackets", "BodySuits", "Underwear & Basics", "All Socks"]
+            "products": ["T-Shirt & Tops", "Gym Jackets", "BodySuits", "Underwear & Basics", "All Socks"]
         }
     },
     {
-        "id": "men"
+        "id": "men",
+        "categories": {
+            "trending": ["Running", "Best Sellers", "New Products Drops"],
+            "products": ["T-Shirt & Tops", "Gym Jackets", "Underwear & Basics", "All Socks"]
+        }
     }
 ]
