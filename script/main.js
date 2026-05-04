@@ -21,8 +21,9 @@ let categories;
 const categoryTriggers = document.querySelectorAll('[data-category]');
 const modal = document.getElementById('header-categories-modal');
 const modalContent = document.getElementById('categories-modal-window');
-const modalSelectorFirst = document.getElementById(`category-selector-first`);
-const modalSelectorSecond = document.getElementById(`category-selector-second`);
+// const modalSelectorFirst = document.getElementById(`category-selector-first`);
+// const modalSelectorSecond = document.getElementById(`category-selector-second`);
+const modalSelector = document.getElementById(`category-selector`);
 const closeZone = document.getElementById('header-categories-close-modal');
 
 async function loadCategories() {
@@ -41,32 +42,40 @@ async function updateModalContent(category) {
     const allKeys = Object.keys(categoryID.categories);
     const firstKey = allKeys[0];
     const secondKey = allKeys[1];
+    
+    const firstItemsArray = categoryID.categories[firstKey];
 
-    const firstItems = categoryID.categories[allKeys[0]].map(element => {
+    const firstListHTML = firstItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
-        const listHTML = items.map(itemName => {
-            return `<li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">${itemName}</h2></a></li>`
-        }).join(``);
-        return `
-        <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">${firstKey}</h2>
-        <ul>${listHTML}</ul>
-        `;
-    }).join('');
+            return `
+            <li class="py-1 py-1 group flex items-center"><a href="search?${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            `
+            }).join(``);
+        const firstItems = `
+        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${firstKey}</h2></a></li>
+        <ul>${firstListHTML}</ul>
+    `;
 
-    const secondItems = categoryID.categories[allKeys[0]].map(element => {
+    const secondItemsArray = categoryID.categories[secondKey];
+
+    const secondListHTML = secondItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
-        const listHTML = items.map(itemName => {
-            return `<li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">${itemName}</h2></a></li>`
-        }).join(``);
         return `
-        <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">${secondKey}</h2>
-        <ul>${listHTML}</ul>
-        `;
-    }).join('');
+            <li class="py-1 py-1 group flex items-center"><a href="search?${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            `
+            }).join(``);
+        const secondItems = `
+        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${secondKey}</h2></a></li>
+        <ul>${secondListHTML}</ul>
+    `;
 
-
-    modalSelectorFirst.innerHTML = `${firstItems}`;
-    modalSelectorSecond.innerHTML = `${secondItems};`
+    modalSelector.innerHTML = `<div id="category-selector-first">
+            ${firstItems}
+            </div>
+            <div id="category-selector-second">
+            ${secondItems}
+            </div> `;
+    // modalSelectorSecond.innerHTML = `${secondItems};`
 
     console.log('toggle Category:', categoryID)
 };
@@ -104,6 +113,12 @@ closeZone.addEventListener('mouseenter', () => {
 function createSlug(text) {
     return text.toString().toLowerCase().trim().replace(/\s+/g, '-');
 }
+const promoItemsViewBtn = document.querySelector('#promo-items-view-btn');
+const promoItemsText = document.querySelector('#promo-items-text');
+
+promoItemsViewBtn.addEventListener('click', function() {
+    window.location.href = `${createSlug(promoItemsText)}`
+})
 
 function renderCollection(products, collectionName, containerSelector) {
     const container = document.querySelector(containerSelector);
@@ -116,7 +131,7 @@ function renderCollection(products, collectionName, containerSelector) {
             const cardHTML = `
             <div class="swiper-slide">
                 <div class="product-card">
-                    <a href="products.html?id=${product.id}&slug=${createSlug(product.name)}"><img src="${product.mainImage}" alt="${product.name}"></a>
+                    <a href="products?id=${product.id}&slug=${createSlug(product.name)}"><img src="${product.mainImage}" alt="${product.name}"></a>
                     
                     <div class="flex justify-between p-1 mt-2"> 
                         <div>
@@ -143,7 +158,7 @@ async function loadProducts() {
     const response = await fetch('../database/products.json');
     const products = await response.json();
     renderCollection(products, "New Arrivals", ".swiper-wrapper");
-    // initSwiper(); 
+
 }
 
 
