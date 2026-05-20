@@ -4,7 +4,7 @@ const promoHeader = document.getElementById('header-first-list');
 // HEADER SCROLLING ANIMATION
 
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 600) {
+    if (window.scrollY > 300) {
         promoHeader.classList.remove('h-[40px]', 'opacity-100')
         promoHeader.classList.add('h-0', 'opacity-0', 'py-0');
     } else {
@@ -48,7 +48,7 @@ async function updateModalContent(category) {
     const firstListHTML = firstItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
             return `
-            <li class="py-1 py-1 group flex items-center"><a href="search?${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            <li class="py-1 py-1 group flex items-center"><a href="search.html?${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
             `
             }).join(``);
         const firstItems = `
@@ -61,7 +61,7 @@ async function updateModalContent(category) {
     const secondListHTML = secondItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
         return `
-            <li class="py-1 py-1 group flex items-center"><a href="search?${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            <li class="py-1 py-1 group flex items-center"><a href="search.html?${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
             `
             }).join(``);
         const secondItems = `
@@ -158,9 +158,14 @@ async function loadProducts() {
     const response = await fetch('../database/products.json');
     const products = await response.json();
     renderCollection(products, "New Arrivals", ".swiper-wrapper");
-
 }
 
+function searchProducts(products, query) {
+    return products.filter(product => 
+        product.name.toLowerCase().includes(query.toLowerCase()) ||
+        product.style.toLowerCase().includes(query.toLowerCase())
+    );
+}
 
 const swiper = new Swiper('.newArrivalsSwiper', {
     slidesPerView: 4,
