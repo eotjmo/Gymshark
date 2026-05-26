@@ -4,6 +4,8 @@ async function loadProducts(params) {
 
 // TRIGGERS FOR HEADER CATEGORIES
 
+const productsContainer = document.querySelector('#productsContainer');
+
 let allCategories = [];
 let modalWindowScore = false;
 let categories;
@@ -133,3 +135,28 @@ function createSlug(text) {
 // })
 
 // loadCategories()
+
+function toggleSection(headerElement) {
+    // Находим контент, который идет сразу за заголовком (внутри родительского div)
+    const section = headerElement.closest('.sidebar-section');
+    const content = section.querySelector('.toggle-content');
+    const arrow = headerElement.querySelector('.arrow-icon');
+
+    // Переключаем видимость
+    content.classList.toggle('hidden');
+
+    // Меняем иконку (если контент скрыт — стрелка вниз, если открыт — вверх)
+    if (content.classList.contains('hidden')) {
+        arrow.textContent = '⌄';
+    } else {
+        arrow.textContent = '⌃';
+    }
+}
+
+async function loadProducts () {
+    const response = await fetch ('../database/products.json');
+    const products = await response.json();
+    console.log(products);
+}
+
+loadProducts();

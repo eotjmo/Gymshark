@@ -7,6 +7,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../node_modules/swiper/swiper-bundle.min.css" />
     <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" /> -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
     <body class="flex flex-col min-h-screen">
       <header class="sticky top-0 z-50 bg-white w-full flex flex-col">
@@ -35,7 +39,7 @@
 
           <nav id="header-logo" class="flex items-center justify-center bg-white">
           <!-- GYMSHARK LOGO -->
-            <a href="#index.html"><svg class="size-8 w-24" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="773.3803429178398" height="129.3024847550638" viewBox="0 0 756.34796 126.4793" version="1.1" id="svg875" inkscape:version="0.92.3 (2405546, 2018-03-11)" sodipodi:docname="Gymshark.svg">
+            <a href="index.html"><svg class="size-8 w-24" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="773.3803429178398" height="129.3024847550638" viewBox="0 0 756.34796 126.4793" version="1.1" id="svg875" inkscape:version="0.92.3 (2405546, 2018-03-11)" sodipodi:docname="Gymshark.svg">
               <defs id="defs869"/>
               <sodipodi:namedview id="base" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:pageopacity="0.0" inkscape:pageshadow="2" inkscape:zoom="0.35" inkscape:cx="1462.1761" inkscape:cy="-86.698277" inkscape:document-units="mm" inkscape:current-layer="layer1" showgrid="false" inkscape:window-width="1920" inkscape:window-height="1013" inkscape:window-x="-9" inkscape:window-y="-9" inkscape:window-maximized="1"/>
               <metadata id="metadata872">
@@ -350,6 +354,17 @@
     </body>
 
  
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'], 
+          }
+        }
+      }
+    }
+  </script>
     <script src="../node_modules/swiper/swiper-bundle.min.js"></script>
     <!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
     <script src="../script/main.js"></script>
