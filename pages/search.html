@@ -184,11 +184,12 @@
         
         <div class="flex flex-col">
             <div class="p-6 font-sans">
-                <!-- <p class="text-xs uppercase text-gray-600 font-semibold mb-2" id="categoryLabel"></p> -->
-                <h1 class="text-4xl font-bold mb-4" id="pageTitle">ALL PRODUCTS</h1>
-                <p class="text-gray-700 mt-2 text-sm products-count" id="productsCount">0 Products</p>
+              <div class="flex flex-col justify-center">
+                <h1 class="text-4xl font-bold mb-4" id="pageTitle">GYMSHARK PRODUCTS</h1>
+                <p class="text-gray-700 mt-2 text-sm products-count" id="productsCount">0 Products finded</p>
                 <p class="">Brand new drops, brand new reasons to go gym. You're welcome.</p>
-
+              </div>
+                <!-- <p class="text-xs uppercase text-gray-600 font-semibold mb-2" id="categoryLabel"></p> -->
                 <!-- SIDEBAR -->
         <main class="flex flex-1">
         <aside class="w-64 bg-white pr-4 mt-10 overflow-y-auto h-[calc(100vh-200px)] font-sans text-gray-900">
@@ -222,6 +223,24 @@
             <label class="flex items-center space-x-3 cursor-pointer group">
                 <input type="radio" name="sortBy" value="newest" class="w-4 h-4 border-gray-300 text-black accent-black focus:ring-black cursor-pointer">
                 <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Newest</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="border-t border-gray-200 py-4 sidebar-section">
+        <h3 class="font-bold text-sm mb-4 flex justify-between items-center cursor-pointer uppercase tracking-wider" onclick="toggleSection(this)">
+            Sex
+            <span class="text-sm transform transition-transform duration-200 arrow-icon">⌄</span>
+        </h3>
+        
+        <div class="flex flex-col space-y-3 toggle-content hidden">
+            <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="checkbox" name="productType" value="T-shirt" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
+                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Men</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="checkbox" name="productType" value="Jacket" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
+                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Women</span>
             </label>
         </div>
     </div>

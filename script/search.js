@@ -137,15 +137,13 @@ function createSlug(text) {
 // loadCategories()
 
 function toggleSection(headerElement) {
-    // Находим контент, который идет сразу за заголовком (внутри родительского div)
+
     const section = headerElement.closest('.sidebar-section');
     const content = section.querySelector('.toggle-content');
     const arrow = headerElement.querySelector('.arrow-icon');
 
-    // Переключаем видимость
     content.classList.toggle('hidden');
-
-    // Меняем иконку (если контент скрыт — стрелка вниз, если открыт — вверх)
+    
     if (content.classList.contains('hidden')) {
         arrow.textContent = '⌄';
     } else {
@@ -153,10 +151,57 @@ function toggleSection(headerElement) {
     }
 }
 
+let products = [];
+const activeFilters = {
+    sortBy: 'Relevancy',
+    productType: [],
+    size: [],
+    color: []
+}
+
 async function loadProducts () {
-    const response = await fetch ('../database/products.json');
-    const products = await response.json();
-    console.log(products);
+    try {
+        const response = await fetch ('../database/products.json');
+        const data = await response.json();
+        products = data;
+        renderCards(products);
+    }
+    
+    catch (error) {
+        productsContainer.innerHTML = 
+        // console.log(error);
+            `<p class="p-20 col-span-4 text-center text-red-500">Downloading error. <br> Please, try to refresh the page.</p>`;
+    }
+}
+
+function renderCards (dataToRender) {
+    productsContainer.innerHTML = dataToRender.map(({id, name, price, style, rate, mainImage}) => 
+        `<div class="product-card">
+            <a href="products?id=${id}&slug=${createSlug(name)}"><img src="${mainImage}" alt="${name}"></a>
+            
+            <div class="flex justify-between p-1 mt-2"> 
+                <div>
+                    <h3 class="text-s uppercase font-bold">${name}</h3>
+                    <h3 class="text-xs text-gray-800">${style}</h3>
+                    <p class="text-xs font-bold">US$${price}</p>
+                </div>
+                <div>
+                    <h3 class="flex text-xs font-bold">
+                        <img src="../images/icons/rate.svg" class="w-4" alt="rate">
+                        ${rate}
+                    </h3>
+                </div>
+            </div>
+        </div>`).join('');
+}
+
+function applyFiltersAndRender() {
+    let filteredProducts = products.filter(product => {
+        return true; 
+    });
+
+    renderCards(filteredProducts);
 }
 
 loadProducts();
+
