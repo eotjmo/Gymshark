@@ -9,22 +9,15 @@
     {
         "id": "men",
         "categories": {
-            "trending": ["Running", "Best Sellers", "New Products Drops"],
+            "trending": ["Running", "Best Sellers", "New Products Drop"],
             "products": ["T-Shirt & Tops", "Gym Jackets", "Underwear & Basics", "All Socks"]
         }
     },
         {
         "id": "accessories",
         "categories": {
-            "trending": ["Running", "Best Sellers", "New Products Dropss"],
-            "products": ["T-Shirt & Tops", "Gym Jackets", "Underwear & Basics", "All Socks"]
-        }
-    },
-        {
-        "id": "sale",
-        "categories": {
-            "trending": ["Running", "Best Sellers", "New Products Dropsss"],
-            "products": ["T-Shirt & Tops", "Gym Jackets", "Underwear & Basics", "All Socks"]
+            "trending": ["All Socks", "New Products Drop", "Best Sellers"],
+            "products": ["Bags", "Equipment", "Socks", "Underwear", "Headwear"]
         }
     }
 ]

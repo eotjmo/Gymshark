@@ -197,11 +197,15 @@ function renderCards (dataToRender) {
 
 function applyFiltersAndRender() {
     let filteredProducts = products.filter(product => {
+        const {} = product
         return true; 
     });
 
     renderCards(filteredProducts);
 }
+
+let currentPage = 1;
+const itemPerPage = 12;
 
 loadProducts();
 
