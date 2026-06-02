@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product | Gymshark</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white text-black min-h-screen">
+    <main class="max-w-6xl mx-auto px-6 py-10 font-sans">
+        <a href="./search.html" class="text-sm underline underline-offset-2">Back to products</a>
+
+        <section id="productContainer" class="grid md:grid-cols-2 gap-10 mt-6">
+            <div class="w-full bg-gray-100">
+                <img id="productImage" src="" alt="Product image" class="w-full object-cover">
+            </div>
+
+            <div>
+                <p id="productCategory" class="text-xs uppercase text-gray-500 tracking-wider"></p>
+                <h1 id="productName" class="text-3xl font-bold mt-2"></h1>
+                <p id="productStyle" class="text-sm text-gray-600 mt-2"></p>
+                <p id="productPrice" class="text-lg font-bold mt-4"></p>
+                <p id="productRate" class="text-sm mt-2"></p>
+                <p id="productDescription" class="text-sm text-gray-700 mt-4"></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        };
+
+        async function loadProductDetails() {
+            const params = new URLSearchParams(window.location.search);
+            const productId = Number(params.get('id'));
+
+            const fallbackData = {
+                id: productId,
+                name: params.get('slug') ? params.get('slug').replace(/-/g, ' ') : 'Product',
+                category: params.get('category') || '',
+                style: params.get('style') || '',
+                price: params.get('price') || '',
+                mainImage: params.get('image') || '',
+                rate: ''
+            };
+
+            let product = fallbackData;
+
+            if (productId) {
+                try {
+                    const response = await fetch('../database/products.json');
+                    const allProducts = await response.json();
+                    const foundedProduct = allProducts.find(item => Number(item.id) === productId);
+                    if (foundedProduct) {
+                        product = foundedProduct;
+                    }
+                } catch (error) {
+                    console.error('Product data loading error:', error);
+                }
+            }
+
+            document.getElementById('productImage').src = product.mainImage || '';
+            document.getElementById('productImage').alt = product.name || 'Product image';
+            document.getElementById('productCategory').textContent = product.category || '';
+            document.getElementById('productName').textContent = product.name || 'Product';
+            document.getElementById('productStyle').textContent = product.style || '';
+            document.getElementById('productPrice').textContent = product.price ? `US$${product.price}` : '';
+            document.getElementById('productRate').textContent = product.rate ? `Rating: ${product.rate}` : '';
+            document.getElementById('productDescription').textContent = product.description || 'Product details will be updated soon.';
+        }
+
+        loadProductDetails();
+    </script>
+</body>
+</html>

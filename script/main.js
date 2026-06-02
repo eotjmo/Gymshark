@@ -48,7 +48,7 @@ async function updateModalContent(category) {
     const firstListHTML = firstItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
             return `
-            <li class="py-1 py-1 group flex items-center"><a href="search.html?${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
             `
             }).join(``);
         const firstItems = `
@@ -61,7 +61,7 @@ async function updateModalContent(category) {
     const secondListHTML = secondItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
         return `
-            <li class="py-1 py-1 group flex items-center"><a href="search.html?${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
             `
             }).join(``);
         const secondItems = `

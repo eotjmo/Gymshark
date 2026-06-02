@@ -13,7 +13,7 @@
 </head>
     <!-- HEADER (копируем из главной страницы) -->
     <body class="flex flex-col min-h-screen">
-    <header class="sticky top-0 z-50 bg-white w-full flex flex-col">
+    <header class="sticky top-0 z-[110] bg-white w-full flex flex-col">
         <div id="header-first-list" class="bg-gray-100 grid grid-cols-3 h-[40px] transition-all duration-300 overflow-hidden opacity-100">
           <div></div>
           <div id="header-promo" class="flex justify-center items-center h-full">
@@ -21,7 +21,7 @@
           </div>
           <div></div>
         </div>
-       <nav id="header-main-list" class="grid grid-cols-3 gap-6 bg-white p-[16px] ">
+       <nav id="header-main-list" class="grid grid-cols-3 gap-6 bg-white p-[16px]">
         <nav id="header-category-list" class="flex flex-row gap-6">
           <span class="flex justify-center items-center ml-5">
             <a href="#" data-category="women" class="nav-link"><h2 class="text-xs">Women</h2></a>
@@ -30,11 +30,11 @@
             <a href="#" data-category="men" class="nav-link"><h2 class="text-xs">Men</h2></a>
           </span>
           <span class="flex justify-center items-center">
-            <a href="#" data-category="accessories" class="nav-link"><h2 class="text-xs">Accessories</h2></a>
+            <a href="#" data-category="accessories" class="nav-link text-red-500"><h2 class="text-xs">Accessories</h2></a>
           </span>
-          <span class="flex justify-center items-center">
-            <a href="#" data-category="sale" class="nav-link"><h2 class="text-xs text-red-500">Sale</h2></a>
-          </span>
+          <!-- <span class="flex justify-center items-center">
+            <a href="#" data-category="sale" class="nav-link"><h2 class="text-xs ">Sale</h2></a>
+          </span> -->
         </nav>
 
           <nav id="header-logo" class="flex items-center justify-center bg-white">
@@ -135,8 +135,8 @@
     <!-- ОСНОВНОЙ КОНТЕНТ -->
      
     
-                <div id="header-categories-modal" class="fixed grid grid-rows-[60%_40%] z-20 w-screen h-screen invisible duration-100">
-          <section id="categories-modal-window" class="gap-6 bg-white p-10 shadow-lg w-screen flex justify-between">
+                <div id="header-categories-modal" class="fixed inset-0 z-[100] grid grid-rows-[auto_1fr] w-screen h-screen invisible duration-100 pointer-events-none [&:not(.invisible)]:pointer-events-auto">
+          <section id="categories-modal-window" class="gap-6 bg-white p-10 shadow-lg w-screen flex justify-between max-h-[min(60vh,calc(100vh-5rem))] overflow-y-auto mt-[64px]">
             <section id="category-selector-section" class="grid grid-cols-3 gap-20">
             <ul id="category-selector" class="flex flex-between gap-10">
               <!-- <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">Trending</h2>
@@ -192,7 +192,7 @@
                 <!-- <p class="text-xs uppercase text-gray-600 font-semibold mb-2" id="categoryLabel"></p> -->
                 <!-- SIDEBAR -->
         <main class="flex flex-1">
-        <aside class="w-64 bg-white pr-4 mt-10 overflow-y-auto font-sans text-gray-900">
+        <aside class="relative z-10 w-64 bg-white pr-4 mt-10 overflow-y-auto font-sans text-gray-900">
     
     <div class="flex justify-between items-center mb-6">
         <h2 class="text-sm font-bold uppercase tracking-wider">Filter & Sort</h2>
@@ -227,109 +227,39 @@
         </div>
     </div>
 
-    <div class="border-t border-gray-200 py-4 sidebar-section">
+    <!-- <div class="border-t border-gray-200 py-4 sidebar-section">
         <h3 class="font-bold text-sm mb-4 flex justify-between items-center cursor-pointer uppercase tracking-wider" onclick="toggleSection(this)">
-            Sex
+            Category
             <span class="text-sm transform transition-transform duration-200 arrow-icon">⌄</span>
         </h3>
-        
+
         <div class="flex flex-col space-y-3 toggle-content hidden">
             <label class="flex items-center space-x-3 cursor-pointer group">
-                <input type="checkbox" name="productType" value="T-shirt" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
+                <input type="checkbox" name="category" value="women" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
+                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Women</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="checkbox" name="category" value="men" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
                 <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Men</span>
             </label>
             <label class="flex items-center space-x-3 cursor-pointer group">
-                <input type="checkbox" name="productType" value="Jacket" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
-                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Women</span>
+                <input type="checkbox" name="category" value="accessories" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
+                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Accessories</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="checkbox" name="category" value="sale" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
+                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Sale</span>
             </label>
         </div>
-    </div>
+    </div> -->
 
     <div class="border-t border-gray-200 py-4 sidebar-section">
         <h3 class="font-bold text-sm mb-4 flex justify-between items-center cursor-pointer uppercase tracking-wider" onclick="toggleSection(this)">
-            Product Type
+            Category Content
             <span class="text-sm transform transition-transform duration-200 arrow-icon">⌄</span>
         </h3>
-        
-        <div class="flex flex-col space-y-3 toggle-content hidden">
-            <label class="flex items-center space-x-3 cursor-pointer group">
-                <input type="checkbox" name="productType" value="T-shirt" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
-                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">T-shirt</span>
-            </label>
-            <label class="flex items-center space-x-3 cursor-pointer group">
-                <input type="checkbox" name="productType" value="Jacket" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
-                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Jackets</span>
-            </label>
-            <label class="flex items-center space-x-3 cursor-pointer group">
-                <input type="checkbox" name="productType" value="Tank" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
-                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Tank Tops</span>
-            </label>
-        </div>
-    </div>
-
-    <div class="border-t border-gray-200 py-4 sidebar-section">
-        <h3 class="font-bold text-sm mb-4 flex justify-between items-center cursor-pointer uppercase tracking-wider" onclick="toggleSection(this)">
-            Size
-            <span class="text-sm transform transition-transform duration-200 arrow-icon">⌄</span>
-        </h3>
-        
-        <div class="grid grid-cols-3 gap-2 toggle-content hidden">
-            <label class="cursor-pointer">
-                <input type="checkbox" name="size" value="XXS" class="peer sr-only">
-                <span class="flex items-center justify-center border border-gray-300 py-2 text-sm text-gray-600 transition-colors hover:border-black peer-checked:bg-black peer-checked:text-white peer-checked:border-black">XXS</span>
-            </label>
-            
-            <label class="cursor-pointer">
-                <input type="checkbox" name="size" value="XS" class="peer sr-only">
-                <span class="flex items-center justify-center border border-gray-300 py-2 text-sm text-gray-600 transition-colors hover:border-black peer-checked:bg-black peer-checked:text-white peer-checked:border-black">XS</span>
-            </label>
-            
-            <label class="cursor-pointer">
-                <input type="checkbox" name="size" value="S" class="peer sr-only">
-                <span class="flex items-center justify-center border border-gray-300 py-2 text-sm text-gray-600 transition-colors hover:border-black peer-checked:bg-black peer-checked:text-white peer-checked:border-black">S</span>
-            </label>
-            
-            <label class="cursor-pointer">
-                <input type="checkbox" name="size" value="M" class="peer sr-only">
-                <span class="flex items-center justify-center border border-gray-300 py-2 text-sm text-gray-600 transition-colors hover:border-black peer-checked:bg-black peer-checked:text-white peer-checked:border-black">M</span>
-            </label>
-            
-            <label class="cursor-pointer">
-                <input type="checkbox" name="size" value="L" class="peer sr-only">
-                <span class="flex items-center justify-center border border-gray-300 py-2 text-sm text-gray-600 transition-colors hover:border-black peer-checked:bg-black peer-checked:text-white peer-checked:border-black">L</span>
-            </label>
-            
-            <label class="cursor-pointer">
-                <input type="checkbox" name="size" value="XL" class="peer sr-only">
-                <span class="flex items-center justify-center border border-gray-300 py-2 text-sm text-gray-600 transition-colors hover:border-black peer-checked:bg-black peer-checked:text-white peer-checked:border-black">XL</span>
-            </label>
-            
-            <label class="cursor-pointer">
-                <input type="checkbox" name="size" value="XXL" class="peer sr-only">
-                <span class="flex items-center justify-center border border-gray-300 py-2 text-sm text-gray-600 transition-colors hover:border-black peer-checked:bg-black peer-checked:text-white peer-checked:border-black">XXL</span>
-            </label>
-            
-            <label class="cursor-pointer col-span-2">
-                <input type="checkbox" name="size" value="No-Size" class="peer sr-only">
-                <span class="flex items-center justify-center border border-gray-300 py-2 text-sm text-gray-600 transition-colors hover:border-black peer-checked:bg-black peer-checked:text-white peer-checked:border-black">No Size</span>
-            </label>
-        </div>
-    </div>
-
-    <div class="border-t border-gray-200 py-4 sidebar-section">
-        <h3 class="font-bold text-sm mb-4 flex justify-between items-center cursor-pointer uppercase tracking-wider" onclick="toggleSection(this)">
-            Color
-            <span class="text-sm transform transition-transform duration-200 arrow-icon">⌄</span>
-        </h3>
-        <div class="flex flex-col space-y-3 toggle-content hidden">
-            <label class="flex items-center space-x-3 cursor-pointer group">
-                <input type="checkbox" name="color" value="Black" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
-                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">Black</span>
-            </label>
-            <label class="flex items-center space-x-3 cursor-pointer group">
-                <input type="checkbox" name="color" value="White" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
-                <span class="text-sm text-gray-600 group-hover:text-black transition-colors">White</span>
-            </label>
+        <div id="categoryContentFilters" class="flex flex-col space-y-4 toggle-content hidden">
+            <!-- Dynamic category content filters from categories.json -->
         </div>
     </div>
 
@@ -357,6 +287,8 @@
             <div id="noProductsMessage" class="text-center py-16 hidden">
                 <p class="text-gray-500 text-lg">No products found. Try changing your filters.</p>
             </div>
+
+            <nav id="productsPagination" class="flex flex-wrap items-center justify-center gap-2 mt-10 hidden" aria-label="Products pagination"></nav>
         </div>
     </main>
 
