@@ -150,7 +150,8 @@ const activeFilters = {
     categoryContent: [],
     productType: [],
     size: [],
-    color: []
+    color: [],
+    searchQuery: ''
 }
 
 async function loadProducts () {
@@ -169,9 +170,10 @@ async function loadProducts () {
 
 function renderCards (dataToRender) {
     productsContainer.innerHTML = dataToRender.map(({id, name, price, style, rate, mainImage, category}) => 
-        `<div class="product-card">
+        `<div class="product-card group relative">
+            <button type="button" class="product-like-btn absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-gray-300 bg-white/90 text-black transition hover:border-black" data-product-id="${id}" aria-label="Add to wishlist"></button>
             <a href="./product.html?id=${id}&slug=${createSlug(name)}&category=${encodeURIComponent(category || '')}&style=${encodeURIComponent(style || '')}&price=${encodeURIComponent(price || '')}&image=${encodeURIComponent(mainImage || '')}">
-                <img src="${mainImage}" alt="${name}">
+                <img src="${mainImage}" alt="${name}" class="w-full aspect-[3/4] object-cover">
             </a>
             
             <div class="flex justify-between p-1 mt-2"> 
@@ -188,6 +190,12 @@ function renderCards (dataToRender) {
                 </div>
             </div>
         </div>`).join('');
+
+    productsContainer.querySelectorAll('.product-like-btn').forEach((btn) => {
+        if (window.GymsharkStore) {
+            window.GymsharkStore.bindLikeButton(btn, btn.dataset.productId);
+        }
+    });
 }
 
 let lastFilteredProducts = [];
@@ -211,7 +219,13 @@ function applyFiltersAndRender() {
         const categoryContentFilterMatch = activeFilters.categoryContent.length === 0
             || activeFilters.categoryContent.some(filterKey => productMatchesScopedCategoryContent(product, filterKey));
 
-        return categoryFilterMatch && categoryContentFilterMatch;
+        const searchMatch = !activeFilters.searchQuery
+            || [product.name, product.style, product.category, ...(product.collection || [])]
+                .join(' ')
+                .toLowerCase()
+                .includes(activeFilters.searchQuery.toLowerCase());
+
+        return categoryFilterMatch && categoryContentFilterMatch && searchMatch;
     });
 
     if (activeFilters.sortBy === 'price-low') {
@@ -356,6 +370,7 @@ function setupInitialFiltersFromUrl() {
     activeFilters.category = [];
     activeFilters.categoryContent = [];
     activeFilters.sortBy = 'relevance';
+    activeFilters.searchQuery = '';
     currentPage = 1;
 
     if (!window.location.search.includes('=')) {
@@ -400,6 +415,15 @@ function setupInitialFiltersFromUrl() {
         activeFilters.sortBy = sortParam;
     }
 
+    const qParam = params.get('q');
+    if (qParam) {
+        activeFilters.searchQuery = qParam.trim();
+        const pageTitle = document.getElementById('pageTitle');
+        if (pageTitle) {
+            pageTitle.textContent = `SEARCH: "${qParam.trim().toUpperCase()}"`;
+        }
+    }
+
     const pageParam = Number(params.get('page'));
     if (pageParam > 0) {
         currentPage = pageParam;
@@ -419,6 +443,10 @@ function syncFiltersToUrl() {
 
     if (activeFilters.sortBy && activeFilters.sortBy !== 'relevance') {
         params.set('sort', activeFilters.sortBy);
+    }
+
+    if (activeFilters.searchQuery) {
+        params.set('q', activeFilters.searchQuery);
     }
 
     if (currentPage > 1) {

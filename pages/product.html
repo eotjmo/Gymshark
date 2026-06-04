@@ -7,28 +7,383 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
-<body class="bg-white text-black min-h-screen">
-    <main class="max-w-6xl mx-auto px-6 py-10 font-sans">
-        <a href="./search.html" class="text-sm underline underline-offset-2">Back to products</a>
+<body class="flex flex-col min-h-screen bg-white text-black">
+    <header class="sticky top-0 z-[110] bg-white w-full flex flex-col">
+        <div id="header-first-list" class="bg-gray-100 grid grid-cols-3 h-[40px] transition-all duration-300 overflow-hidden opacity-100">
+          <div></div>
+          <div id="header-promo" class="flex justify-center items-center h-full">
+            <a href=""><h2 id="header-promo-text" class="text-[10px]">Get 10% off your first order when you sign up to our emails ✉️</h2></a>
+          </div>
+          <div></div>
+        </div>
+       <nav id="header-main-list" class="grid grid-cols-3 gap-6 bg-white p-[16px]">
+        <nav id="header-category-list" class="flex flex-row gap-6">
+          <span class="flex justify-center items-center ml-5">
+            <a href="#" data-category="women" class="nav-link"><h2 class="text-xs">Women</h2></a>
+          </span>
+          <span class="flex justify-center items-center">
+            <a href="#" data-category="men" class="nav-link"><h2 class="text-xs">Men</h2></a>
+          </span>
+          <span class="flex justify-center items-center">
+            <a href="#" data-category="accessories" class="nav-link text-red-500"><h2 class="text-xs">Accessories</h2></a>
+          </span>
+          <!-- <span class="flex justify-center items-center">
+            <a href="#" data-category="sale" class="nav-link"><h2 class="text-xs ">Sale</h2></a>
+          </span> -->
+        </nav>
 
-        <section id="productContainer" class="grid md:grid-cols-2 gap-10 mt-6">
-            <div class="w-full bg-gray-100">
-                <img id="productImage" src="" alt="Product image" class="w-full object-cover">
+          <nav id="header-logo" class="flex items-center justify-center bg-white">
+          <!-- GYMSHARK LOGO -->
+            <a href="index.html"><svg class="size-8 w-24" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="773.3803429178398" height="129.3024847550638" viewBox="0 0 756.34796 126.4793" version="1.1" id="svg875" inkscape:version="0.92.3 (2405546, 2018-03-11)" sodipodi:docname="Gymshark.svg">
+              <defs id="defs869"/>
+              <sodipodi:namedview id="base" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:pageopacity="0.0" inkscape:pageshadow="2" inkscape:zoom="0.35" inkscape:cx="1462.1761" inkscape:cy="-86.698277" inkscape:document-units="mm" inkscape:current-layer="layer1" showgrid="false" inkscape:window-width="1920" inkscape:window-height="1013" inkscape:window-x="-9" inkscape:window-y="-9" inkscape:window-maximized="1"/>
+              <metadata id="metadata872">
+                <rdf:RDF>
+                <cc:Work rdf:about="">
+                <dc:format>image/svg+xml</dc:format>
+                <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+                <dc:title/>
+              </cc:Work>
+            </rdf:RDF>
+          </metadata>
+          <g inkscape:label="Layer 1" inkscape:groupmode="layer" id="layer1" transform="translate(405.38827,0.5848842)">
+            <g transform="matrix(0.26458333,0,0,0.26458333,-424.08928,-334.22023)" id="g18">
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="M 186.616,1473.797 H 289.842 V 1621.5 c 0,74.633 -38.122,117.516 -109.581,117.516 -71.464,0 -109.58,-42.877 -109.58,-117.516 v -242.994 c 0,-74.645 38.116,-117.522 109.58,-117.522 71.465,0 109.581,42.878 109.581,117.522 v 46.059 h -69.877 v -50.819 c 0,-33.342 -14.291,-46.045 -38.116,-46.045 -23.826,0 -38.11,12.703 -38.11,46.045 v 252.516 c 0,33.348 14.291,46.064 38.11,46.064 23.819,0 38.116,-12.717 38.116,-46.064 V 1540.5 h -33.349 z" id="path2"/>
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="m 396.248,1580.211 -92.116,-312.866 h 76.232 l 55.587,212.813 55.581,-212.813 h 71.464 L 469.3,1580.211 v 155.631 h -73.052 z" id="path4"/>
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="m 747.223,1599.262 50.819,-331.917 h 101.639 v 466.911 h -69.878 v -335.091 l -50.819,335.083 h -69.877 l -53.994,-330.329 v 330.329 h -63.529 v -466.909 h 101.64 z" id="path6"/>
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="m 1052.145,1260.991 c 71.465,0 108,42.877 108,117.522 v 14.29 h -69.89 v -19.058 c 0,-33.342 -12.703,-46.045 -36.529,-46.045 -23.819,0 -36.522,12.703 -36.522,46.045 0,96.877 142.936,114.349 142.936,247.754 0,74.633 -38.123,117.516 -109.587,117.516 -71.465,0 -109.581,-42.877 -109.581,-117.516 v -28.594 h 69.878 v 33.355 c 0,33.342 14.296,46.059 38.122,46.059 23.825,0 38.109,-12.717 38.109,-46.059 0,-96.877 -142.929,-114.355 -142.929,-247.755 -0.001,-74.637 36.522,-117.514 107.993,-117.514 z" id="path8"/>
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="m 1276.067,1734.256 h -73.045 v -466.911 h 73.045 v 200.104 h 84.174 v -200.104 h 74.646 v 466.911 h -74.646 v -200.104 h -84.174 z" id="path10"/>
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="m 1725.513,1734.256 h -74.646 l -12.703,-84.176 h -90.522 l -12.703,84.176 h -66.703 l 74.639,-466.911 h 107.987 z m -166.762,-147.697 h 71.472 l -34.942,-236.639 z" id="path12"/>
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="m 1912.913,1734.256 c -4.762,-12.717 -6.349,-19.053 -6.349,-57.162 v -73.059 c 0,-42.877 -14.304,-58.748 -47.646,-58.748 h -25.406 v 190.574 h -73.045 v -468.502 h 111.154 c 76.232,0 109.588,34.936 109.588,108 v 36.516 c 0,47.646 -15.891,79.406 -47.646,95.297 36.516,15.877 49.22,50.832 49.22,100.064 v 71.457 c 0,22.24 0,39.703 7.947,57.168 h -77.825 l 0.01,-1.605 z M 1833.5,1334.042 v 142.929 h 28.593 c 26.994,0 44.472,-12.71 44.472,-49.232 v -46.058 c 0,-33.354 -11.129,-47.646 -38.11,-47.646 l -34.955,0.01 z" id="path14"/>
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="m 2124.139,1548.441 -22.239,42.879 v 142.928 h -73.045 v -466.916 h 73.045 v 203.277 l 96.878,-203.277 h 73.058 l -101.651,208.045 101.651,258.871 h -76.226 z" id="path16"/>
+            </g>
+            <g transform="matrix(0.26458333,0,0,0.26458333,-424.08928,-334.22023)" id="g24">
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="m 2319.48,1268.933 c 203.284,0 406.574,0 609.839,0 0,0 -279.51,311.278 -420.852,465.323 0,0 11.122,-23.807 17.483,-33.342 -6.361,0 -12.723,-25.406 -20.651,-38.129 -7.936,4.773 -15.891,7.947 -23.826,11.121 -7.929,4.768 -12.703,3.188 -17.465,-6.328 -3.174,-7.949 -6.342,-17.479 -11.129,-25.412 -7.929,3.174 -27,14.303 -30.174,14.303 l -98.465,-41.303 c 1.588,0 49.232,-1.574 69.871,0 l 31.768,27.012 c 7.936,-7.928 14.291,-20.639 20.652,-27.012 h 17.464 c 6.349,6.359 12.703,17.477 19.052,25.412 7.936,-7.936 17.465,-17.465 23.826,-23.813 h 12.703 c 6.361,6.348 14.29,15.877 20.651,22.225 0,0 1.587,0 3.155,1.588 0,0 12.723,-14.291 17.477,-20.639 h 14.297 c 0,0 179.452,-269.994 181.052,-273.162 -144.515,-27.025 -436.728,-77.844 -436.728,-77.844 z" id="path20"/>
+              <path style="fill:#231f20" inkscape:connector-curvature="0" d="m 2497.352,1429.333 -100.065,-55.587 c 58.749,14.29 119.117,28.587 177.871,41.297 z" id="path22"/>
+            </g>
+            </g>
+          </svg></a>
+          </nav>
+        <!-- <div class="bg-blue-900 flex flex-row flex flex-row p-[16px]" id="header-player-meta"> -->
+          <div id="header-desktop-actions" class="flex items-center justify-end gap-6 mr-[20px]">
+            <button id="header-search-btn" class="flex bg-gray-100 items-center p-2 rounded-3xl">
+              <i id="header-search-logo" class="flex"><svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+                width="15.000000pt" height="15.000000pt" viewBox="0 0 512.000000 512.000000"
+                preserveAspectRatio="xMidYMid meet">
+                <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                fill="#000000" stroke="none">
+                <path d="M2140 4084 c-375 -48 -694 -242 -897 -547 -335 -502 -257 -1175 183
+                -1586 232 -217 523 -331 843 -331 278 0 522 80 738 241 l78 59 105 -103 c58
+                -56 258 -254 445 -440 369 -365 368 -365 420 -312 17 16 25 35 25 57 0 30 -40
+                72 -440 473 l-439 440 20 25 c135 168 234 385 270 590 18 104 16 335 -6 435
+                -105 499 -461 863 -955 976 -83 19 -313 33 -390 23z m395 -198 c110 -28 250
+                -92 347 -157 85 -57 223 -198 282 -288 114 -175 166 -339 173 -556 11 -310
+                -85 -561 -300 -782 -207 -213 -466 -323 -762 -323 -421 0 -782 226 -967 605
+                -311 641 80 1393 792 1521 116 21 312 12 435 -20z"/>
+              </g>
+            </svg></i>
+            <h3 class="text-xs text-gray-500">What are you looking for today?</h3>
+          </button>
+            <a href="" id="header-likes">
+            <i id="header-likes-logo">
+              <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+                <g id="SVGRepo_iconCarrier"> <path d="M8.96173 18.9109L9.42605 18.3219L8.96173 18.9109ZM12 5.50063L11.4596 6.02073C11.601 6.16763 11.7961 6.25063 12 6.25063C12.2039 6.25063 12.399 6.16763 12.5404 6.02073L12 5.50063ZM15.0383 18.9109L15.5026 19.4999L15.0383 18.9109ZM7.00061 16.4209C6.68078 16.1577 6.20813 16.2036 5.94491 16.5234C5.68169 16.8432 5.72758 17.3159 6.04741 17.5791L7.00061 16.4209ZM2.34199 13.4115C2.54074 13.7749 2.99647 13.9084 3.35988 13.7096C3.7233 13.5108 3.85677 13.0551 3.65801 12.6917L2.34199 13.4115ZM2.75 9.1371C2.75 6.98623 3.96537 5.18252 5.62436 4.42419C7.23607 3.68748 9.40166 3.88258 11.4596 6.02073L12.5404 4.98053C10.0985 2.44352 7.26409 2.02539 5.00076 3.05996C2.78471 4.07292 1.25 6.42503 1.25 9.1371H2.75ZM8.49742 19.4999C9.00965 19.9037 9.55954 20.3343 10.1168 20.6599C10.6739 20.9854 11.3096 21.25 12 21.25V19.75C11.6904 19.75 11.3261 19.6293 10.8736 19.3648C10.4213 19.1005 9.95208 18.7366 9.42605 18.3219L8.49742 19.4999ZM15.5026 19.4999C16.9292 18.3752 18.7528 17.0866 20.1833 15.4758C21.6395 13.8361 22.75 11.8026 22.75 9.1371H21.25C21.25 11.3345 20.3508 13.0282 19.0617 14.4798C17.7469 15.9603 16.0896 17.1271 14.574 18.3219L15.5026 19.4999ZM22.75 9.1371C22.75 6.42503 21.2153 4.07292 18.9992 3.05996C16.7359 2.02539 13.9015 2.44352 11.4596 4.98053L12.5404 6.02073C14.5983 3.88258 16.7639 3.68748 18.3756 4.42419C20.0346 5.18252 21.25 6.98623 21.25 9.1371H22.75ZM14.574 18.3219C14.0479 18.7366 13.5787 19.1005 13.1264 19.3648C12.6739 19.6293 12.3096 19.75 12 19.75V21.25C12.6904 21.25 13.3261 20.9854 13.8832 20.6599C14.4405 20.3343 14.9903 19.9037 15.5026 19.4999L14.574 18.3219ZM9.42605 18.3219C8.63014 17.6945 7.82129 17.0963 7.00061 16.4209L6.04741 17.5791C6.87768 18.2624 7.75472 18.9144 8.49742 19.4999L9.42605 18.3219ZM3.65801 12.6917C3.0968 11.6656 2.75 10.5033 2.75 9.1371H1.25C1.25 10.7746 1.66995 12.1827 2.34199 13.4115L3.65801 12.6917Z" fill="#000000"/> </g>
+                </svg>
+              </i>
+            </a>
+            <a href="" id="header-profile">
+              <i id="header-profile-logo">
+                <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+                  <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g id="SVGRepo_iconCarrier"> <path d="M9.16006 10.87C9.06006 10.86 8.94006 10.86 8.83006 10.87C6.45006 10.79 4.56006 8.84 4.56006 6.44C4.56006 3.99 6.54006 2 9.00006 2C11.4501 2 13.4401 3.99 13.4401 6.44C13.4301 8.84 11.5401 10.79 9.16006 10.87Z" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M16.41 4C18.35 4 19.91 5.57 19.91 7.5C19.91 9.39 18.41 10.93 16.54 11C16.46 10.99 16.37 10.99 16.28 11" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M4.15997 14.56C1.73997 16.18 1.73997 18.82 4.15997 20.43C6.90997 22.27 11.42 22.27 14.17 20.43C16.59 18.81 16.59 16.17 14.17 14.56C11.43 12.73 6.91997 12.73 4.15997 14.56Z" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M18.3401 20C19.0601 19.85 19.7401 19.56 20.3001 19.13C21.8601 17.96 21.8601 16.03 20.3001 14.86C19.7501 14.44 19.0801 14.16 18.3701 14" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </g>
+                  </svg>
+              </i>
+            </a>
+            <button id="header-cart">
+              <i id="header-cart-logo">
+                <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+                  <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g id="SVGRepo_iconCarrier"> <path d="M20.2236 12.5257C19.6384 9.40452 19.3458 7.84393 18.2349 6.92196C17.124 6 15.5362 6 12.3606 6H11.6394C8.46386 6 6.87608 6 5.76518 6.92196C4.65428 7.84393 4.36167 9.40452 3.77645 12.5257C2.95353 16.9146 2.54207 19.1091 3.74169 20.5545C4.94131 22 7.17402 22 11.6394 22H12.3606C16.826 22 19.0587 22 20.2584 20.5545C20.9543 19.7159 21.108 18.6252 20.9537 17" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/> <path d="M9 6V5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5V6" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/> </g>
+                </svg>
+              </i>
+            </button>
+            <button id="header-language-switcher" class="flex flex-row items-center p-1 gap-1 bg-white shadow-xl border-2 border-black-900 rounded-xl">
+              <h2 id="header-language-switcher-logo" class="text-xs">
+                EN
+              </h2>
+                <i id="header-globus-logo" class="">
+                  <svg width="16px" height="16px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="#000000" class="bi bi-translate">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g id="SVGRepo_iconCarrier"> <path d="M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286H4.545zm1.634-.736L5.5 3.956h-.049l-.679 2.022H6.18z"/> <path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2V2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H2zm7.138 9.995c.193.301.402.583.63.846-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6.066 6.066 0 0 1-.415-.492 1.988 1.988 0 0 1-.94.31z"/> </g>
+                  </svg>
+                </i>
+            </button>
+          </div>
+        </nav>
+      </header>
+                <div id="header-categories-modal" class="fixed inset-0 z-[100] grid grid-rows-[auto_1fr] w-screen h-screen invisible duration-100 pointer-events-none [&:not(.invisible)]:pointer-events-auto">
+          <section id="categories-modal-window" class="gap-6 bg-white p-10 shadow-lg w-screen flex justify-between max-h-[min(60vh,calc(100vh-5rem))] overflow-y-auto mt-[64px]">
+            <section id="category-selector-section" class="grid grid-cols-3 gap-20">
+            <ul id="category-selector" class="flex flex-between gap-10">
+              <!-- <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">Trending</h2>
+              <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">Running</h2></a></li>
+              <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">Best Sellers</h2></a></li>
+              <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">New Products Drops</h2></a></li>
+              <li class="py-1"><a href=""><h2 class="text-xs font-bold">Gym Jackets</h2></a></li> -->
+            </ul>
+            <ul id="category-selector-second" class="">
+              <!-- <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">Products</h2>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">T-Shirt & Tops</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Shorts</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Pants</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Gym Jackets</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">BodySuits</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Underwear & Basics</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">All Socks</h2></a></li> -->
+            </ul>
+            </section>
+            <!-- <section id="category-selector-section" class="grid grid-cols-2 gap-20">
+            <ul class="">
+              <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">Trending</h2>
+              <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">Running</h2></a></li>
+              <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">Best Sellers</h2></a></li>
+              <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">New Products Drops</h2></a></li>
+              <li class="py-1"><a href=""><h2 class="text-xs font-bold">Gym Jackets</h2></a></li>
+            </ul>
+            <ul class="">
+              <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">Products</h2>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">T-Shirt & Tops</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Shorts</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Pants</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Gym Jackets</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">BodySuits</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">Underwear & Basics</h2></a></li>
+              <li class="py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">All Socks</h2></a></li>
+            </ul>
+            </section> -->
+          </section>
+          
+
+          <div id="header-categories-close-modal" class="bg-black p-10 duration-100 opacity-75 blur-xs w-screen "></div>
+          
+        </div>
+
+    <main id="product-page" class="flex flex-col lg:flex-row w-full font-sans mt-5">
+        <!-- Gallery column -->
+        <section class="relative flex-[1.65] min-w-0 lg:max-h-[calc(100vh-var(--product-header-offset,104px))]">
+            <div
+                id="gallery-scroll-control"
+                class="hidden lg:flex absolute left-5 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-2"
+                aria-hidden="true"
+            >
+                <button
+                    type="button"
+                    id="gallery-scroll-up"
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-black shadow-sm transition hover:bg-white"
+                    aria-label="Scroll gallery up"
+                >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>
+                </button>
+                <div id="gallery-scrollbar-track" class="relative h-28 w-2 rounded-full bg-white/90 shadow-sm">
+                    <div id="gallery-scrollbar-thumb" class="absolute left-0 top-0 h-10 w-2 rounded-full bg-neutral-700 transition-[top] duration-75"></div>
+                </div>
+                <button
+                    type="button"
+                    id="gallery-scroll-down"
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-black shadow-sm transition hover:bg-white"
+                    aria-label="Scroll gallery down"
+                >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
             </div>
 
-            <div>
-                <p id="productCategory" class="text-xs uppercase text-gray-500 tracking-wider"></p>
-                <h1 id="productName" class="text-3xl font-bold mt-2"></h1>
-                <p id="productStyle" class="text-sm text-gray-600 mt-2"></p>
-                <p id="productPrice" class="text-lg font-bold mt-4"></p>
-                <p id="productRate" class="text-sm mt-2"></p>
-                <p id="productDescription" class="text-sm text-gray-700 mt-4"></p>
+            <div
+                id="product-gallery"
+                class="h-[min(70vh,560px)] lg:h-[calc(100vh-var(--product-header-offset,104px))] overflow-y-auto overscroll-contain scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            >
+                <div id="product-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2">
+                    <!-- Images injected by product.js -->
+                </div>
             </div>
         </section>
+
+        <!-- Product details sidebar -->
+        <aside
+            id="product-details"
+            class="flex-[0.85] w-full lg:max-w-[420px] shrink-0 border-t lg:border-t-0 lg:border-l border-gray-100 bg-white px-6 py-8 lg:px-8 lg:py-10 lg:sticky lg:top-[var(--product-header-offset,104px)] lg:self-start lg:max-h-[calc(100vh-var(--product-header-offset,104px))] lg:overflow-y-auto"
+        >
+            <div id="product-new-badge" class="hidden mb-4">
+                <span class="inline-block border border-black px-2 py-0.5 text-[10px] font-bold tracking-widest">NEW</span>
+            </div>
+
+            <h1 id="product-title" class="text-xl font-bold uppercase tracking-wide leading-tight"></h1>
+            <p id="product-fit" class="mt-1 text-sm text-gray-600"></p>
+            <p id="product-price" class="mt-3 text-base font-bold"></p>
+
+            <div class="mt-5 flex gap-3">
+                <button type="button" id="product-wishlist-btn" class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-black transition hover:border-black" aria-label="Add to wishlist"></button>
+                <button type="button" class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-black transition hover:border-black" aria-label="Share product">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>
+                </button>
+            </div>
+
+            <p id="product-description" class="mt-6 text-sm leading-relaxed text-gray-800"></p>
+            <button type="button" class="mt-2 text-sm underline underline-offset-2">Learn more</button>
+
+            <div class="mt-6 bg-gray-100 px-4 py-5 text-center">
+                <p class="text-xs font-bold uppercase tracking-wide">Built to make history</p>
+                <p class="mt-2 text-[11px] leading-relaxed text-gray-700">GSLC. Shape the new era in the premium lifter&apos;s collection.</p>
+            </div>
+
+            <div class="mt-8">
+                <!-- <p class="mb-3 text-xs text-gray-500">Colour</p> -->
+                <div id="product-colors" class="flex gap-2"></div>
+                <p id="product-color-label" class="mt-2 text-xs text-gray-600"></p>
+            </div>
+
+            <div class="mt-8">
+                <div class="mb-3 flex items-center justify-between text-xs">
+                    <span class="text-gray-500">Select a size</span>
+                    <button type="button" class="flex items-center gap-1 underline underline-offset-2">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M7 21h10"/></svg>
+                        Size Guide
+                    </button>
+                </div>
+                <div id="product-sizes" class="flex overflow-hidden rounded-md border border-gray-200"></div>
+            </div>
+
+            <button
+                type="button"
+                id="product-add-to-bag-btn"
+                class="mt-8 w-full rounded-full bg-black py-4 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800"
+            >
+                Add to bag
+            </button>
+
+            <div class="mt-6 space-y-5 rounded-md border border-gray-200 p-5 text-sm">
+                <div class="flex gap-3">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+                    <div>
+                        <p class="underline underline-offset-2">Unlock Access to Exclusive Rewards &amp; Benefits</p>
+                        <p id="product-xp" class="mt-1 text-xs text-gray-500">Purchasing this product earns 320XP</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    <p class="text-gray-800">Prices &amp; thresholds vary. Refer to our delivery information</p>
+                </div>
+                <div class="flex gap-3">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11"/><path d="M15 18H9"/><path d="M19 18h2v3h-2z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+                    <p class="text-gray-800">Express Delivery Available</p>
+                </div>
+            </div>
+
+            <div class="mt-6 rounded-md border border-gray-200 p-4">
+                <button type="button" class="flex w-full items-center justify-between text-left">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wide">Get the look</span>
+                        <span class="ml-2 text-xs text-gray-500">2 Products</span>
+                    </div>
+                    <svg class="h-4 w-4 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <div id="product-look-thumbs" class="mt-4 flex gap-3"></div>
+            </div>
+        </aside>
     </main>
 
+    <button
+        type="button"
+        class="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-black text-white shadow-lg lg:bottom-8 lg:right-8"
+        aria-label="Open chat"
+    >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </button>
+  
+    <hr class="w-full border-t border-gray-300 mt-10 mb-0 " />
+
+    <footer class="bg-white py-10 mt-auto border-t border-gray-200">
+      <div class="flex justify-center max-w-screen-xl mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-10 justify-center max-w-2xl mx-auto">
+    
+          <section id="footer-help">
+            <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase">HELP</h3>
+            <div class="flex flex-col gap-2 text-gray-500 font-bold text-[10px]">
+              <a href="#" class="hover:text-black transition-colors">FAQ</a>
+              <a href="#" class="hover:text-black transition-colors">Delivery Information</a>
+              <a href="#" class="hover:text-black transition-colors">Returns Policy</a>
+              <a href="#" class="hover:text-black transition-colors">Make A Return</a>
+              <a href="#" class="hover:text-black transition-colors">Orders</a>
+              <a href="#" class="hover:text-black transition-colors">Submit a Fake</a>
+            </div>
+          </section>
+
+          <section id="footer-myaccount">     
+            <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase">MY ACCOUNT</h3>
+            <div class="flex flex-col gap-2 text-gray-500 font-bold text-[10px]">
+              <a href="#" data-auth-open="login" class="hover:text-black transition-colors">Login</a>
+              <a href="#" data-auth-open="register" class="hover:text-black transition-colors">Register</a>
+            </div>
+          </section>
+
+          <section id="footer-pages">
+            <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase">PAGES</h3>
+            <div class="flex flex-col gap-2 text-gray-500 font-bold text-[10px]"> 
+              <a href="#" class="hover:text-black transition-colors">Gymshark Central</a>
+              <a href="#" class="hover:text-black transition-colors">Gymshark Loyalty</a>
+              <a href="#" class="hover:text-black transition-colors">Careers</a>
+              <a href="#" class="hover:text-black transition-colors">About Us</a>
+              <a href="#" class="hover:text-black transition-colors">Student Discount</a>
+              <a href="#" class="hover:text-black transition-colors">Training App</a>
+              <a href="#" class="hover:text-black transition-colors">Factory List</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="footer-middle" class="flex flex-row flex-wrap mt-10 justify-between">
+        <div id="footer-cards-list" class="flex flex-row flex-wrap ml-5 gap-1 justify-start" >
+          <a id="icon-visa-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-visa.svg"></a>
+          <a id="icon-mastercard-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-mastercard.svg"></a>
+          <a id="icon-paypal-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-paypal-card.svg"></a>
+          <a id="icon-applepay-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-applepay-card.svg"></a>
+        </div>
+        <div id="footer-contacts" class="flex flex-row mr-5 gap-1">
+          <a id="icon-x-social" href="">
+            <img class="size-6" src="../images/footer/social-media-icons/icon-x.svg">
+          </a>
+          <a id="icon-instagram-social" href="">
+            <img class="size-6" src="../images/footer/social-media-icons/icon-instagram.svg">
+          </a>
+          <a id="icon-youtube-social" href="">
+            <img class="size-6" src="../images/footer/social-media-icons/icon-youtube.svg">
+          </a>
+          <a id="icon-facebook-social" href="">
+            <img class="size-6" src="../images/footer/social-media-icons/icon-facebook.svg">
+          </a>
+        </div>
+      </div>
+      <hr class="w-full border-t border-gray-300 mt-4 mb-0" />
+      <div id="footer-end" class="flex flex-row justify-between mt-5">
+        <div id="footer-copyright" class="flex flex-row flex-wrap ml-5 mt-3 justify-start" >
+          <h3 class="text-gray-800 text-xs">© 2026 | Gymshark Limited | All Rights Reserved. | We Do Gym.</h3>
+        </div>
+        <container id="footer-legal" class="mr-5 mt-3 flex flex-row mr-5 gap-1 text-gray-500 font-bold text-xs gap-3">
+          <a href="#" class="hover:text-black transition-colors">Terms and Conditions</a>
+          <a href="#" class="hover:text-black transition-colors">Terms of Use</a>
+          <a href="#" class="hover:text-black transition-colors">Privacy Notice</a>
+          <a href="#" class="hover:text-black transition-colors">Cookie Policy</a>
+          <a href="#" class="hover:text-black transition-colors">Modern Slavery</a>
+        </container>
+      </div>
+    </footer>
+    
     <script>
         tailwind.config = {
             theme: {
@@ -39,47 +394,11 @@
                 }
             }
         };
-
-        async function loadProductDetails() {
-            const params = new URLSearchParams(window.location.search);
-            const productId = Number(params.get('id'));
-
-            const fallbackData = {
-                id: productId,
-                name: params.get('slug') ? params.get('slug').replace(/-/g, ' ') : 'Product',
-                category: params.get('category') || '',
-                style: params.get('style') || '',
-                price: params.get('price') || '',
-                mainImage: params.get('image') || '',
-                rate: ''
-            };
-
-            let product = fallbackData;
-
-            if (productId) {
-                try {
-                    const response = await fetch('../database/products.json');
-                    const allProducts = await response.json();
-                    const foundedProduct = allProducts.find(item => Number(item.id) === productId);
-                    if (foundedProduct) {
-                        product = foundedProduct;
-                    }
-                } catch (error) {
-                    console.error('Product data loading error:', error);
-                }
-            }
-
-            document.getElementById('productImage').src = product.mainImage || '';
-            document.getElementById('productImage').alt = product.name || 'Product image';
-            document.getElementById('productCategory').textContent = product.category || '';
-            document.getElementById('productName').textContent = product.name || 'Product';
-            document.getElementById('productStyle').textContent = product.style || '';
-            document.getElementById('productPrice').textContent = product.price ? `US$${product.price}` : '';
-            document.getElementById('productRate').textContent = product.rate ? `Rating: ${product.rate}` : '';
-            document.getElementById('productDescription').textContent = product.description || 'Product details will be updated soon.';
-        }
-
-        loadProductDetails();
     </script>
+    <script src="../script/auth.js"></script>
+    <script src="../script/store.js"></script>
+    <script src="../script/checkout.js"></script>
+    <script src="../script/header-search.js"></script>
+    <script src="../script/product.js"></script>
 </body>
 </html>

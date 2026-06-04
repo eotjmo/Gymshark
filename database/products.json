@@ -11,9 +11,9 @@
         "collection": ["Best Sellers", "New Arrivals"],
         "mainImage": "../images/products/1/mainImage/1.webp",
         "gallery": [
-            "../images/products/1/gallery/1.webp",
+            "../images/products/1/gallery/3.webp",
             "../images/products/1/gallery/2.webp",
-            "../images/products/1/gallery/3.webp"
+            "../images/products/1/gallery/1.webp"
         ],
         "description": ""
     },
@@ -29,9 +29,9 @@
         "collection": ["Best Sellers", "New Arrivals"],
         "mainImage": "../images/products/2/mainImage/1.webp",
         "gallery": [
-            "../images/products/1/gallery/1.webp",
+            "../images/products/1/gallery/3.webp",
             "../images/products/1/gallery/2.webp",
-            "../images/products/1/gallery/3.webp"
+            "../images/products/1/gallery/1.webp"
         ],
         "description": ""
     },
@@ -47,9 +47,9 @@
         "collection": ["Best Sellers", "New Arrivals"],
         "mainImage": "../images/products/1/mainImage/1.webp",
         "gallery": [
-            "../images/products/1/gallery/1.webp",
+            "../images/products/1/gallery/3.webp",
             "../images/products/1/gallery/2.webp",
-            "../images/products/1/gallery/3.webp"
+            "../images/products/1/gallery/1.webp"
         ],
         "description": ""
     },
@@ -65,9 +65,9 @@
         "collection": ["Best Sellers", "New Arrivals"],
         "mainImage": "../images/products/2/mainImage/1.webp",
         "gallery": [
-            "../images/products/1/gallery/1.webp",
             "../images/products/1/gallery/2.webp",
-            "../images/products/1/gallery/3.webp"
+            "../images/products/1/gallery/3.webp",
+            "../images/products/1/gallery/1.webp"
         ],
         "description": ""
     },
@@ -83,9 +83,9 @@
         "collection": ["Best Sellers", "New Arrivals"],
         "mainImage": "../images/products/1/mainImage/1.webp",
         "gallery": [
-            "../images/products/1/gallery/1.webp",
             "../images/products/1/gallery/2.webp",
-            "../images/products/1/gallery/3.webp"
+            "../images/products/1/gallery/3.webp",
+            "../images/products/1/gallery/1.webp"
         ],
         "description": ""
     }

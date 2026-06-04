@@ -124,14 +124,15 @@ function renderCollection(products, collectionName, containerSelector) {
     const container = document.querySelector(containerSelector);
     if (!container) return;
 
-    container.innerHTML = ''; 
+    container.innerHTML = '';
 
-    products.forEach(product => {
+    products.forEach((product) => {
         if (product.collection.includes(collectionName)) {
             const cardHTML = `
             <div class="swiper-slide">
-                <div class="product-card">
-                    <a href="products?id=${product.id}&slug=${createSlug(product.name)}"><img src="${product.mainImage}" alt="${product.name}"></a>
+                <div class="product-card group relative">
+                    <button type="button" class="product-like-btn absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-gray-300 bg-white/90 text-black transition hover:border-black" data-product-id="${product.id}" aria-label="Add to wishlist"></button>
+                    <a href="product.html?id=${product.id}&slug=${createSlug(product.name)}"><img src="${product.mainImage}" alt="${product.name}" class="w-full aspect-[3/4] object-cover"></a>
                     
                     <div class="flex justify-between p-1 mt-2"> 
                         <div>
@@ -148,8 +149,14 @@ function renderCollection(products, collectionName, containerSelector) {
                     </div>
                 </div>
             </div>`;
-            
+
             container.insertAdjacentHTML('beforeend', cardHTML);
+        }
+    });
+
+    container.querySelectorAll('.product-like-btn').forEach((btn) => {
+        if (window.GymsharkStore) {
+            window.GymsharkStore.bindLikeButton(btn, btn.dataset.productId);
         }
     });
 }
