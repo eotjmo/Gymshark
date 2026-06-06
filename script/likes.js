@@ -51,7 +51,7 @@ function renderLikesPage() {
             <article class="product-card group relative">
                 <button type="button" class="product-like-btn absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-gray-300 bg-white/90 text-black transition hover:border-black" data-product-id="${product.id}" aria-label="Remove from wishlist"></button>
                 <a href="product.html?id=${product.id}&slug=${createSlug(product.name)}">
-                    <img src="${product.mainImage}" alt="${product.name}" loading="lazy">
+                    <img src="${product.mainImage}" alt="${product.name}" class="product-image" loading="lazy">
                 </a>
                 <div class="mt-2">
                     <h3 class="text-xs font-bold uppercase">${product.name}</h3>

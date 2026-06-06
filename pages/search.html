@@ -14,16 +14,23 @@
     <!-- HEADER (копируем из главной страницы) -->
     <body class="flex flex-col min-h-screen">
     <header class="sticky top-0 z-[110] bg-white w-full flex flex-col">
-        <div id="header-first-list" class="bg-gray-100 grid grid-cols-3 h-[40px] transition-all duration-300 overflow-hidden opacity-100">
-          <div></div>
-          <div id="header-promo" class="flex justify-center items-center h-full">
-            <a href=""><h2 id="header-promo-text" class="text-[10px]">Get 10% off your first order when you sign up to our emails ✉️</h2></a>
+        <div id="header-first-list" class="bg-gray-100 transition-all duration-300 overflow-hidden opacity-100">
+          <div id="header-promo" class="flex w-full items-center justify-center px-3 py-2 min-h-[36px] lg:px-6 lg:py-0 lg:h-[40px]">
+            <a href="" class="block w-full max-w-3xl text-center">
+              <h2 id="header-promo-text" class="text-[9px] font-medium leading-snug sm:text-[10px] sm:leading-normal lg:whitespace-nowrap">
+                <span class="sm:hidden">10% off your first order — sign up to our emails ✉️</span>
+                <span class="hidden sm:inline">Get 10% off your first order when you sign up to our emails ✉️</span>
+              </h2>
+            </a>
           </div>
-          <div></div>
         </div>
-       <nav id="header-main-list" class="grid grid-cols-3 gap-6 bg-white p-[16px]">
-        <nav id="header-category-list" class="flex flex-row gap-6">
-          <span class="flex justify-center items-center ml-5">
+       <nav id="header-main-list" class="grid grid-cols-[auto_1fr_auto] lg:grid-cols-3 items-center gap-2 lg:gap-6 bg-white px-3 py-3 lg:p-[16px]">
+        <div class="flex items-center gap-2 lg:contents">
+          <button id="header-burger-btn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 text-black transition hover:border-black" aria-label="Open menu" aria-expanded="false">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        <nav id="header-category-list" class="hidden lg:flex flex-row gap-6">
+          <span class="flex justify-center items-center lg:ml-5">
             <a href="#" data-category="women" class="nav-link"><h2 class="text-xs">Women</h2></a>
           </span>
           <span class="flex justify-center items-center">
@@ -36,8 +43,9 @@
             <a href="#" data-category="sale" class="nav-link"><h2 class="text-xs ">Sale</h2></a>
           </span> -->
         </nav>
+        </div>
 
-          <nav id="header-logo" class="flex items-center justify-center bg-white">
+          <nav id="header-logo" class="flex items-center justify-center bg-white justify-self-center">
           <!-- GYMSHARK LOGO -->
             <a href="index.html"><svg class="size-8 w-24" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="773.3803429178398" height="129.3024847550638" viewBox="0 0 756.34796 126.4793" version="1.1" id="svg875" inkscape:version="0.92.3 (2405546, 2018-03-11)" sodipodi:docname="Gymshark.svg">
               <defs id="defs869"/>
@@ -70,8 +78,8 @@
           </svg></a>
           </nav>
         <!-- <div class="bg-blue-900 flex flex-row flex flex-row p-[16px]" id="header-player-meta"> -->
-          <div id="header-desktop-actions" class="flex items-center justify-end gap-6 mr-[20px]">
-            <button id="header-search-btn" class="flex bg-gray-100 items-center p-2 rounded-3xl">
+          <div id="header-desktop-actions" class="flex items-center justify-end gap-2 sm:gap-4 lg:gap-6 lg:mr-[20px]">
+            <button id="header-search-btn" class="hidden lg:flex bg-gray-100 items-center p-2 rounded-3xl">
               <i id="header-search-logo" class="flex"><svg version="1.0" xmlns="http://www.w3.org/2000/svg"
                 width="15.000000pt" height="15.000000pt" viewBox="0 0 512.000000 512.000000"
                 preserveAspectRatio="xMidYMid meet">
@@ -87,9 +95,12 @@
                 -311 641 80 1393 792 1521 116 21 312 12 435 -20z"/>
               </g>
             </svg></i>
-            <h3 class="text-xs text-gray-500">What are you looking for today?</h3>
+            <h3 class="hidden md:block text-xs text-gray-500 truncate">What are you looking for today?</h3>
           </button>
-            <a href="" id="header-likes">
+            <button id="header-search-btn-mobile" type="button" class="hidden h-10 w-10 items-center justify-center rounded-full bg-gray-100" aria-label="Search">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+            <a href="" id="header-likes" class="hidden lg:inline-flex">
             <i id="header-likes-logo">
               <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g id="SVGRepo_bgCarrier" stroke-width="0"/>
@@ -98,7 +109,7 @@
                 </svg>
               </i>
             </a>
-            <a href="" id="header-profile">
+            <a href="" id="header-profile" class="hidden lg:inline-flex">
               <i id="header-profile-logo">
                 <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <g id="SVGRepo_bgCarrier" stroke-width="0"/>
@@ -107,7 +118,7 @@
                   </svg>
               </i>
             </a>
-            <button id="header-cart">
+            <button id="header-cart" class="hidden lg:inline-flex">
               <i id="header-cart-logo">
                 <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <g id="SVGRepo_bgCarrier" stroke-width="0"/>
@@ -116,7 +127,7 @@
                 </svg>
               </i>
             </button>
-            <button id="header-language-switcher" class="flex flex-row items-center p-1 gap-1 bg-white shadow-xl border-2 border-black-900 rounded-xl">
+            <button type="button" id="header-language-switcher" class="flex shrink-0 flex-row items-center gap-1 rounded-xl border-2 border-black-900 bg-white p-1.5 shadow-xl lg:p-1">
               <h2 id="header-language-switcher-logo" class="text-xs">
                 EN
               </h2>
@@ -136,8 +147,8 @@
      
     
                 <div id="header-categories-modal" class="fixed inset-0 z-[100] grid grid-rows-[auto_1fr] w-screen h-screen invisible duration-100 pointer-events-none [&:not(.invisible)]:pointer-events-auto">
-          <section id="categories-modal-window" class="gap-6 bg-white p-10 shadow-lg w-screen flex justify-between max-h-[min(60vh,calc(100vh-5rem))] overflow-y-auto mt-[64px]">
-            <section id="category-selector-section" class="grid grid-cols-3 gap-20">
+          <section id="categories-modal-window" class="gap-6 bg-white p-5 sm:p-10 shadow-lg w-screen flex flex-col sm:flex-row justify-between max-h-[min(70vh,calc(100vh-4rem))] overflow-y-auto mt-[56px] lg:mt-[64px]">
+            <section id="category-selector-section" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-12 lg:gap-20 w-full">
             <ul id="category-selector" class="flex flex-between gap-10">
               <!-- <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">Trending</h2>
               <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">Running</h2></a></li>
@@ -183,16 +194,19 @@
         </div>
         
         <div class="flex flex-col">
-            <div class="p-6 font-sans">
+            <div class="p-4 sm:p-6 font-sans">
               <div class="flex flex-col justify-center">
-                <h1 class="text-4xl font-bold mb-4" id="pageTitle">GYMSHARK PRODUCTS</h1>
+                <h1 class="text-2xl sm:text-4xl font-bold mb-2 sm:mb-4" id="pageTitle">GYMSHARK PRODUCTS</h1>
                 <p class="text-gray-700 mt-2 text-sm products-count" id="productsCount">0 Products finded</p>
-                <p class="">Brand new drops, brand new reasons to go gym. You're welcome.</p>
+                <p class="text-sm">Brand new drops, brand new reasons to go gym. You're welcome.</p>
+                <button type="button" id="mobile-filters-toggle" class="lg:hidden mt-4 flex w-full items-center justify-center gap-2 border border-gray-300 py-3 text-xs font-bold uppercase tracking-wide transition hover:border-black">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                    <span data-label>Filter & Sort</span>
+                </button>
               </div>
-                <!-- <p class="text-xs uppercase text-gray-600 font-semibold mb-2" id="categoryLabel"></p> -->
                 <!-- SIDEBAR -->
-        <main class="flex flex-1">
-        <aside class="relative z-10 w-64 bg-white pr-4 mt-10 overflow-y-auto font-sans text-gray-900">
+        <main class="flex flex-col lg:flex-row flex-1">
+        <aside id="search-filters-sidebar" class="relative z-10 w-full lg:w-64 bg-white lg:pr-4 mt-4 lg:mt-10 overflow-y-auto font-sans text-gray-900 max-lg:hidden lg:block px-4 lg:px-0">
     
     <div class="flex justify-between items-center mb-6">
         <h2 class="text-sm font-bold uppercase tracking-wider">Filter & Sort</h2>
@@ -272,12 +286,8 @@
         
 
         <!-- ОСНОВНАЯ ОБЛАСТЬ С ТОВАРАМИ -->
-        <div class="flex-1 p-8">
-            <!-- ИНФОРМАЦИЯ О КАТЕГОРИИ И КОЛИЧЕСТВЕ -->
-            
-
-            <!-- СЕТКА ТОВАРОВ -->
-            <section id="productsContainer" class="grid grid-cols-4 gap-6">
+        <div class="flex-1 p-4 sm:p-8">
+            <section id="productsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
                 <!-- Товары будут загружены здесь через JavaScript -->
                  
                  
@@ -384,5 +394,6 @@
     <script src="../script/checkout.js"></script>
     <script src="../script/header-search.js"></script>
     <script src="../script/search.js"></script>
+    <script src="../script/burger-menu.js"></script>
 </body>
 </html>

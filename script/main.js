@@ -140,9 +140,9 @@ function renderCollection(products, collectionName, containerSelector) {
                             <h3 class="text-xs text-gray-800">${product.style}</h3>
                             <p class="text-xs font-bold">US$${product.price}</p>
                         </div>
-                        <div>
-                            <h3 class="flex text-xs font-bold">
-                                <img src="../images/icons/rate.svg" class="w-4" alt="rate">
+                        <div class="shrink-0">
+                            <h3 class="flex items-center gap-0.5 text-xs font-bold">
+                                <img src="../images/icons/rate.svg" class="w-4 h-4 shrink-0" alt="rate">
                                 ${product.rate}
                             </h3>
                         </div>
@@ -175,9 +175,13 @@ function searchProducts(products, query) {
 }
 
 const swiper = new Swiper('.newArrivalsSwiper', {
-    slidesPerView: 4,
-    spaceBetween: 20,
-
+    slidesPerView: 1.15,
+    spaceBetween: 12,
+    breakpoints: {
+        480: { slidesPerView: 2, spaceBetween: 16 },
+        768: { slidesPerView: 3, spaceBetween: 20 },
+        1024: { slidesPerView: 4, spaceBetween: 20 }
+    },
     navigation: {
         prevEl:'.wrapper-arrivals-prev',
         nextEl:'.wrapper-arrivals-next'

@@ -88,5 +88,23 @@
             "../images/products/1/gallery/1.webp"
         ],
         "description": ""
+    },
+    {
+        "id": 6,
+        "name": "Banana Suit",
+        "category": "Men",
+        "style": "Banana Suit",
+        "colors": ["Black", "White"],
+        "sizes": ["S", "M", "L", "XL"],
+        "price": 10000,
+        "rate": 5,
+        "collection": ["Best Sellers", "New Arrivals"],
+        "mainImage": "../images/products/5/mainImage/banana.avif",
+        "gallery": [
+            "../images/products/5/mainImage/banana.avif",
+            "../images/products/5/mainImage/banana.avif",
+            "../images/products/5/mainImage/banana.avif"
+        ],
+        "description": ""
     }
 ]

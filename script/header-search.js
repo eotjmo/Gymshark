@@ -158,7 +158,7 @@
     }
 
     function bindSearchTrigger() {
-        document.querySelectorAll('#header-search-btn').forEach((btn) => {
+        document.querySelectorAll('#header-search-btn, #header-search-btn-mobile').forEach((btn) => {
             btn.addEventListener('click', (event) => {
                 event.preventDefault();
                 openSearch();

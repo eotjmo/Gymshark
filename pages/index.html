@@ -14,16 +14,23 @@
 </head>
     <body class="flex flex-col min-h-screen">
       <header class="sticky top-0 z-50 bg-white w-full flex flex-col">
-        <div id="header-first-list" class="bg-gray-100 grid grid-cols-3 h-[40px] transition-all duration-300 overflow-hidden opacity-100">
-          <div></div>
-          <div id="header-promo" class="flex justify-center items-center h-full">
-            <a href=""><h2 id="header-promo-text" class="text-[10px]">Get 10% off your first order when you sign up to our emails ✉️</h2></a>
+        <div id="header-first-list" class="bg-gray-100 transition-all duration-300 overflow-hidden opacity-100">
+          <div id="header-promo" class="flex w-full items-center justify-center px-3 py-2 min-h-[36px] lg:px-6 lg:py-0 lg:h-[40px]">
+            <a href="" class="block w-full max-w-3xl text-center">
+              <h2 id="header-promo-text" class="text-[9px] font-medium leading-snug sm:text-[10px] sm:leading-normal lg:whitespace-nowrap">
+                <span class="sm:hidden">10% off your first order — sign up to our emails ✉️</span>
+                <span class="hidden sm:inline">Get 10% off your first order when you sign up to our emails ✉️</span>
+              </h2>
+            </a>
           </div>
-          <div></div>
         </div>
-       <nav id="header-main-list" class="grid grid-cols-3 gap-6 bg-white p-[16px] ">
-        <nav id="header-category-list" class="flex flex-row gap-6">
-          <span class="flex justify-center items-center ml-5">
+       <nav id="header-main-list" class="grid grid-cols-[auto_1fr_auto] lg:grid-cols-3 items-center gap-2 lg:gap-6 bg-white px-3 py-3 lg:p-[16px]">
+        <div class="flex items-center gap-2 lg:contents">
+          <button id="header-burger-btn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 text-black transition hover:border-black" aria-label="Open menu" aria-expanded="false">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        <nav id="header-category-list" class="hidden lg:flex flex-row gap-6">
+          <span class="flex justify-center items-center lg:ml-5">
             <a href="#" data-category="women" class="nav-link"><h2 class="text-xs">Women</h2></a>
           </span>
           <span class="flex justify-center items-center">
@@ -36,8 +43,9 @@
             <a href="#" data-category="sale" class="nav-link"><h2 class="text-xs text-red-500">Sale</h2></a>
           </span> -->
         </nav>
+        </div>
 
-          <nav id="header-logo" class="flex items-center justify-center bg-white">
+          <nav id="header-logo" class="flex items-center justify-center bg-white justify-self-center">
           <!-- GYMSHARK LOGO -->
             <a href="index.html"><svg class="size-8 w-24" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="773.3803429178398" height="129.3024847550638" viewBox="0 0 756.34796 126.4793" version="1.1" id="svg875" inkscape:version="0.92.3 (2405546, 2018-03-11)" sodipodi:docname="Gymshark.svg">
               <defs id="defs869"/>
@@ -70,8 +78,8 @@
           </svg></a>
           </nav>
         <!-- <div class="bg-blue-900 flex flex-row flex flex-row p-[16px]" id="header-player-meta"> -->
-          <div id="header-desktop-actions" class="flex items-center justify-end gap-6 mr-[20px]">
-            <button id="header-search-btn" class="flex bg-gray-100 items-center p-2 rounded-3xl">
+          <div id="header-desktop-actions" class="flex items-center justify-end gap-2 sm:gap-4 lg:gap-6 lg:mr-[20px]">
+            <button id="header-search-btn" class="hidden lg:flex bg-gray-100 items-center p-2 rounded-3xl max-w-[220px] xl:max-w-none">
               <i id="header-search-logo" class="flex"><svg version="1.0" xmlns="http://www.w3.org/2000/svg"
                 width="15.000000pt" height="15.000000pt" viewBox="0 0 512.000000 512.000000"
                 preserveAspectRatio="xMidYMid meet">
@@ -87,9 +95,12 @@
                 -311 641 80 1393 792 1521 116 21 312 12 435 -20z"/>
               </g>
             </svg></i>
-            <h3 class="text-xs text-gray-500">What are you looking for today?</h3>
+            <h3 class="hidden md:block text-xs text-gray-500 truncate">What are you looking for today?</h3>
           </button>
-            <a href="" id="header-likes">
+            <button id="header-search-btn-mobile" type="button" class="hidden h-10 w-10 items-center justify-center rounded-full bg-gray-100" aria-label="Search">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+            <a href="" id="header-likes" class="hidden lg:inline-flex">
             <i id="header-likes-logo">
               <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g id="SVGRepo_bgCarrier" stroke-width="0"/>
@@ -98,7 +109,7 @@
                 </svg>
               </i>
             </a>
-            <a href="" id="header-profile">
+            <a href="" id="header-profile" class="hidden lg:inline-flex">
               <i id="header-profile-logo">
                 <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <g id="SVGRepo_bgCarrier" stroke-width="0"/>
@@ -107,7 +118,7 @@
                   </svg>
               </i>
             </a>
-            <button id="header-cart">
+            <button id="header-cart" class="hidden lg:inline-flex">
               <i id="header-cart-logo">
                 <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <g id="SVGRepo_bgCarrier" stroke-width="0"/>
@@ -116,7 +127,7 @@
                 </svg>
               </i>
             </button>
-            <button id="header-language-switcher" class="flex flex-row items-center p-1 gap-1 bg-white shadow-xl border-2 border-black-900 rounded-xl">
+            <button type="button" id="header-language-switcher" class="flex shrink-0 flex-row items-center gap-1 rounded-xl border-2 border-black-900 bg-white p-1.5 shadow-xl lg:p-1">
               <h2 id="header-language-switcher-logo" class="text-xs">
                 EN
               </h2>
@@ -135,9 +146,9 @@
 
         <!-- MODAL WINDOW FOR CATEGORIES -->
 
-        <div id="header-categories-modal" class="fixed grid grid-rows-[60%_40%] z-20 w-screen h-screen invisible duration-100">
-          <section id="categories-modal-window" class="gap-6 bg-white p-10 shadow-lg w-screen flex justify-between">
-            <section id="category-selector-section" class="grid grid-cols-3 gap-20">
+        <div id="header-categories-modal" class="fixed grid grid-rows-[60%_40%] z-20 w-screen h-screen invisible duration-100 pointer-events-none [&:not(.invisible)]:pointer-events-auto">
+          <section id="categories-modal-window" class="gap-6 bg-white p-5 sm:p-10 shadow-lg w-screen flex flex-col sm:flex-row justify-between max-h-[min(70vh,calc(100vh-4rem))] overflow-y-auto mt-[56px] lg:mt-[64px]">
+            <section id="category-selector-section" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-12 lg:gap-20 w-full">
             <ul id="category-selector" class="flex flex-between gap-10">
               <!-- <h2 class="mb-[10px] uppercase text-gray-400 font-bold text-xs">Trending</h2>
               <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1"><a href=""><h2 class="text-xs">Running</h2></a></li>
@@ -181,7 +192,7 @@
         </div>
         
 
-      <section id="banner-promo-video" class="relative w-full h-[80vh] flex items-end justify-center overflow-hidden bg-black" >
+      <section id="banner-promo-video" class="relative w-full h-[55vh] min-h-[300px] sm:h-[65vh] md:h-[80vh] flex items-end justify-center overflow-hidden bg-black">
       <video 
           autoplay 
           loop 
@@ -191,15 +202,14 @@
       >
           <source src="../images/banners/GymsharkLegacy.mp4" type="video/mp4">
       </video>
-        <!-- <source src="https://youtu.be/wnzZTY2d05w" type="video/mp4"> -->
-         <div class="absolute inset-0 bg-black/40 z-10 flex-row items-end">
-          <div class="z-20 mt-[25%] flex flex-col items-center text-white">
-            <h1 class="text-5xl font-bold mb-6 tracking-wide">SELECT YOUR PRODUCT</h1>
-            <div class="flex flex-row gap-4">
-              <button class="bg-white text-black px-6 py-3 font-bold rounded-full hover:bg-gray-200 transition">
+         <div class="absolute inset-0 z-10 flex flex-col items-center justify-end bg-black/40 px-4 pb-8 sm:pb-12 md:pb-16">
+          <div class="z-20 flex w-full max-w-xl flex-col items-center text-white">
+            <h1 class="mb-4 text-center text-2xl font-bold tracking-wide sm:mb-6 sm:text-3xl md:text-5xl">SELECT YOUR PRODUCT</h1>
+            <div class="flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center sm:gap-4">
+              <button class="w-full bg-white text-black px-6 py-3 text-sm font-bold rounded-full hover:bg-gray-200 transition sm:w-auto">
                 FOR MEN
               </button>
-              <button class="bg-white text-black px-6 py-3 font-bold rounded-full hover:bg-gray-200 transition">
+              <button class="w-full bg-white text-black px-6 py-3 text-sm font-bold rounded-full hover:bg-gray-200 transition sm:w-auto">
                 FOR WOMEN
               </button>
             </div>
@@ -208,10 +218,10 @@
         </section>
 
         
-      <div id="promo-items-block" class="px-5 py-10 max-w-screen-xl mx-auto">
-        <div class="flex justify-between mb-[30px]">
-          <section class="flex items-center gap-2">
-            <h2 id="promo-items-text" class="text-2xl font-bold">NEW ARRIVALS</h2>
+      <div id="promo-items-block" class="px-4 sm:px-5 py-8 sm:py-10 max-w-screen-xl mx-auto">
+        <div class="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center mb-6 sm:mb-[30px]">
+          <section class="flex flex-wrap items-center gap-2">
+            <h2 id="promo-items-text" class="text-xl sm:text-2xl font-bold">NEW ARRIVALS</h2>
             <a id="promo-items-view-btn" href="" class=""><h4 class="text-sm font-bold decoration-solid underline">View All</h4></a>
           </section>
           <section class="flex gap-3">
@@ -254,8 +264,8 @@
 
         <hr class="w-full border-t border-gray-300 mt-4 mb-0 " />
 
-        <section id="prefooter" class="p-10">
-          <h1 class="text-3xl uppercase font-bold">Workout Clothes & Gym Clothes</h1>
+        <section id="prefooter" class="p-5 sm:p-10">
+          <h1 class="text-xl sm:text-3xl uppercase font-bold">Workout Clothes & Gym Clothes</h1>
             <h3 class="text-xs py-3">Workout Clothes designed to help you become your personal best. Because when it comes to performing at your max, there should be no obstacles – least of all your workout clothes.</h3>
             <h3 class="text-xs py-3">Our Men's Workout Clothes feature sweat wicking workout shirts and tank tops, gym shorts, sweatpants and more. Whilst our Women's Workout Clothes are designed for a range of movements and feature sophisticated seamless technology, clever contouring and durable, quick-dry sweat wicking fabrics on leggings, sports bras and more.</h3>
             <h3 class="text-xs py-3">An obsession with lifting is what started this brand, and we haven't forgotten our roots. Our Women's and Men's Bodybuilding clothes feature classic styles, with modern cuts and innovative fabrics to help you raise the bar.</h3>
@@ -319,7 +329,7 @@
           </div>
         </div>
 
-        <div id="footer-middle" class="flex flex-row flex-wrap mt-10 justify-between">
+        <div id="footer-middle" class="flex flex-col sm:flex-row flex-wrap mt-10 justify-between items-center gap-4 px-4 sm:px-0">
           <div id="footer-cards-list" class="flex flex-row flex-wrap ml-5 gap-1 justify-start" >
             <a id="icon-visa-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-visa.svg"></a>
             <a id="icon-mastercard-card" class=""><img class="size-10" src="../images/footer/card-icons/icon-mastercard.svg"></a>
@@ -342,11 +352,11 @@
           </div>
         </div>
         <hr class="w-full border-t border-gray-300 mt-4 mb-0" />
-        <div id="footer-end" class="flex flex-row justify-between mt-5">
+        <div id="footer-end" class="flex flex-col gap-3 sm:flex-row sm:justify-between mt-5 px-4 sm:px-0">
           <div id="footer-copyright" class="flex flex-row flex-wrap ml-5 mt-3 justify-start" >
             <h3 class="text-gray-800 text-xs">© 2026 | Gymshark Limited | All Rights Reserved. | We Do Gym.</h3>
           </div>
-          <container id="footer-legal" class="mr-5 mt-3 flex flex-row mr-5 gap-1 text-gray-500 font-bold text-xs gap-3">
+          <container id="footer-legal" class="sm:mr-5 mt-3 flex flex-col sm:flex-row gap-2 sm:gap-3 text-gray-500 font-bold text-xs">
             <a href="#" class="hover:text-black transition-colors">Terms and Conditions</a>
             <a href="#" class="hover:text-black transition-colors">Terms of Use</a>
             <a href="#" class="hover:text-black transition-colors">Privacy Notice</a>
@@ -376,4 +386,5 @@
     <script src="../node_modules/swiper/swiper-bundle.min.js"></script>
     <!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
     <script src="../script/main.js"></script>
+    <script src="../script/burger-menu.js"></script>
 </html>
