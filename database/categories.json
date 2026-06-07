@@ -3,21 +3,21 @@
         "id": "women",
         "categories": {
             "trending": ["Running", "Best Sellers", "New Products Drop"],
-            "products": ["T-Shirt & Tops", "Gym Jackets", "BodySuits", "Underwear & Basics", "All Socks"]
+            "products": ["T-Shirt & Tops", "Shorts", "Pants", "Gym Jackets", "BodySuits", "Underwear & Basics", "All Socks"]
         }
     },
     {
         "id": "men",
         "categories": {
             "trending": ["Running", "Best Sellers", "New Products Drop"],
-            "products": ["T-Shirt & Tops", "Gym Jackets", "Underwear & Basics", "All Socks"]
+            "products": ["T-Shirt & Tops", "Shorts", "Pants", "Gym Jackets", "BodySuits", "Underwear & Basics", "All Socks"]
         }
     },
         {
         "id": "accessories",
         "categories": {
-            "trending": ["All Socks", "New Products Drop", "Best Sellers"],
-            "products": ["Bags", "Equipment", "Socks", "Underwear", "Headwear"]
+            "trending": ["New Products Drop", "Best Sellers", "Banana Suit"],
+            "products": ["All Socks", "Bags", "Equipment", "Socks", "Underwear", "Headwear"]
         }
     }
 ]

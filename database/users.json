@@ -8,6 +8,13 @@
     },
     {
         "id": 2,
+        "email": "artemsinkovsky@gymshark.com",
+        "password": "artem123",
+        "firstName": "Артем",
+        "lastName": "Сіньковський"
+    },
+    {
+        "id": 2,
         "email": "test@gymshark.com",
         "password": "test123",
         "firstName": "Alex",

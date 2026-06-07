@@ -146,7 +146,7 @@
 
         <!-- MODAL WINDOW FOR CATEGORIES -->
 
-        <div id="header-categories-modal" class="fixed grid grid-rows-[60%_40%] z-20 w-screen h-screen invisible duration-100 pointer-events-none [&:not(.invisible)]:pointer-events-auto">
+        <div id="header-categories-modal" class="fixed inset-0 grid grid-rows-[60%_40%] z-20 w-screen h-screen invisible duration-100 pointer-events-none [&:not(.invisible)]:pointer-events-auto">
           <section id="categories-modal-window" class="gap-6 bg-white p-5 sm:p-10 shadow-lg w-screen flex flex-col sm:flex-row justify-between max-h-[min(70vh,calc(100vh-4rem))] overflow-y-auto mt-[56px] lg:mt-[64px]">
             <section id="category-selector-section" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-12 lg:gap-20 w-full">
             <ul id="category-selector" class="flex flex-between gap-10">
@@ -206,12 +206,16 @@
           <div class="z-20 flex w-full max-w-xl flex-col items-center text-white">
             <h1 class="mb-4 text-center text-2xl font-bold tracking-wide sm:mb-6 sm:text-3xl md:text-5xl">SELECT YOUR PRODUCT</h1>
             <div class="flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center sm:gap-4">
-              <button class="w-full bg-white text-black px-6 py-3 text-sm font-bold rounded-full hover:bg-gray-200 transition sm:w-auto">
+              <a href="search.html?category=men">
+                <button class="w-full bg-white text-black px-6 py-3 text-sm font-bold rounded-full hover:bg-gray-200 transition sm:w-auto">
                 FOR MEN
               </button>
-              <button class="w-full bg-white text-black px-6 py-3 text-sm font-bold rounded-full hover:bg-gray-200 transition sm:w-auto">
+              </a>
+              <a href="search.html?category=women" >
+                <button class="w-full bg-white text-black px-6 py-3 text-sm font-bold rounded-full hover:bg-gray-200 transition sm:w-auto">
                 FOR WOMEN
               </button>
+              </a>
             </div>
           </div>
          </div>

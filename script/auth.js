@@ -114,7 +114,7 @@
                 </form>
 
                 <p class="px-8 pb-8 text-center text-[11px] text-gray-500">
-                    Demo account: <span class="font-semibold text-black">demo@gymshark.com</span> / <span class="font-semibold text-black">demo123</span>
+                    Demo account: <span class="font-semibold text-black">artemsinkovsky@gymshark.com</span> / <span class="font-semibold text-black">artem123</span>
                 </p>
             </div>
         </div>`;
