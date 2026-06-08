@@ -79,48 +79,49 @@
         <div id="auth-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4" aria-hidden="true">
             <div id="auth-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
             <div class="relative w-full max-w-[420px] bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-                <button type="button" id="auth-modal-close" class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-black" aria-label="Close">
+                <button type="button" id="auth-modal-close" class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-black" data-i18n-aria="aria.close" aria-label="Close">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
                 </button>
 
                 <div class="border-b border-gray-200 px-8 pt-8">
-                    <h2 id="auth-modal-title" class="text-center text-lg font-bold uppercase tracking-wide">Welcome Back</h2>
-                    <p id="auth-modal-subtitle" class="mt-2 text-center text-xs text-gray-500">Sign in to save items and checkout faster.</p>
+                    <h2 id="auth-modal-title" class="text-center text-lg font-bold uppercase tracking-wide" data-i18n="auth.welcome">Welcome Back</h2>
+                    <p id="auth-modal-subtitle" class="mt-2 text-center text-xs text-gray-500" data-i18n="auth.signInSubtitle">Sign in to save items and checkout faster.</p>
                     <div class="mt-6 flex border-b border-gray-200">
-                        <button type="button" data-auth-tab="login" class="auth-tab flex-1 pb-3 text-xs font-bold uppercase tracking-wider transition border-b-2 border-black text-black">Sign In</button>
-                        <button type="button" data-auth-tab="register" class="auth-tab flex-1 pb-3 text-xs font-bold uppercase tracking-wider transition border-b-2 border-transparent text-gray-400 hover:text-black">Register</button>
+                        <button type="button" data-auth-tab="login" class="auth-tab flex-1 pb-3 text-xs font-bold uppercase tracking-wider transition border-b-2 border-black text-black" data-i18n="auth.signIn">Sign In</button>
+                        <button type="button" data-auth-tab="register" class="auth-tab flex-1 pb-3 text-xs font-bold uppercase tracking-wider transition border-b-2 border-transparent text-gray-400 hover:text-black" data-i18n="auth.register">Register</button>
                     </div>
                 </div>
 
                 <form id="auth-form" class="px-8 py-6 space-y-4" novalidate>
                     <div id="auth-name-field" class="hidden">
-                        <label for="auth-first-name" class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-gray-600">First name</label>
-                        <input id="auth-first-name" type="text" autocomplete="given-name" class="w-full border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-black" placeholder="First name">
+                        <label for="auth-first-name" class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-gray-600" data-i18n="auth.firstName">First name</label>
+                        <input id="auth-first-name" type="text" autocomplete="given-name" class="w-full border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-black" data-i18n-placeholder="auth.firstName" placeholder="First name">
                     </div>
                     <div id="auth-last-name-field" class="hidden">
-                        <label for="auth-last-name" class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-gray-600">Last name</label>
-                        <input id="auth-last-name" type="text" autocomplete="family-name" class="w-full border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-black" placeholder="Last name">
+                        <label for="auth-last-name" class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-gray-600" data-i18n="auth.lastName">Last name</label>
+                        <input id="auth-last-name" type="text" autocomplete="family-name" class="w-full border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-black" data-i18n-placeholder="auth.lastName" placeholder="Last name">
                     </div>
                     <div>
-                        <label for="auth-email" class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-gray-600">Email</label>
+                        <label for="auth-email" class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-gray-600" data-i18n="auth.email">Email</label>
                         <input id="auth-email" type="email" required autocomplete="email" class="w-full border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-black" placeholder="you@example.com">
                     </div>
                     <div>
-                        <label for="auth-password" class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-gray-600">Password</label>
+                        <label for="auth-password" class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-gray-600" data-i18n="auth.password">Password</label>
                         <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" class="w-full border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-black" placeholder="••••••••">
                     </div>
                     <p id="auth-error" class="hidden text-xs font-medium text-red-600"></p>
-                    <button type="submit" id="auth-submit" class="w-full rounded-full bg-black py-3.5 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800">Sign In</button>
+                    <button type="submit" id="auth-submit" class="w-full rounded-full bg-black py-3.5 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800" data-i18n="auth.signIn">Sign In</button>
                 </form>
 
                 <p class="px-8 pb-8 text-center text-[11px] text-gray-500">
-                    Demo account: <span class="font-semibold text-black">artemsinkovsky@gymshark.com</span> / <span class="font-semibold text-black">artem123</span>
+                    <span data-i18n="auth.demo">Demo account:</span> <span class="font-semibold text-black">artemsinkovsky@gymshark.com</span> / <span class="font-semibold text-black">artem123</span>
                 </p>
             </div>
         </div>`;
 
         document.body.insertAdjacentHTML('beforeend', modalHtml);
         bindAuthModalEvents();
+        window.GymsharkI18n?.apply(document.getElementById('auth-modal'));
     }
 
     function setActiveTab(tab) {
@@ -140,21 +141,28 @@
             btn.classList.toggle('text-gray-400', !isActive);
         });
 
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+
         if (tab === 'register') {
-            title.textContent = 'Create Account';
-            subtitle.textContent = 'Join the herd and unlock wishlist & checkout.';
-            submitBtn.textContent = 'Create Account';
+            title.textContent = t('auth.createAccount');
+            subtitle.textContent = t('auth.createSubtitle');
+            submitBtn.textContent = t('auth.createAccount');
             nameField.classList.remove('hidden');
             lastNameField.classList.remove('hidden');
             passwordInput.autocomplete = 'new-password';
         } else {
-            title.textContent = 'Welcome Back';
-            subtitle.textContent = 'Sign in to save items and checkout faster.';
-            submitBtn.textContent = 'Sign In';
+            title.textContent = t('auth.welcome');
+            subtitle.textContent = t('auth.signInSubtitle');
+            submitBtn.textContent = t('auth.signIn');
             nameField.classList.add('hidden');
             lastNameField.classList.add('hidden');
             passwordInput.autocomplete = 'current-password';
         }
+
+        document.querySelectorAll('.auth-tab').forEach((btn) => {
+            const key = btn.dataset.authTab === 'register' ? 'auth.register' : 'auth.signIn';
+            btn.textContent = t(key);
+        });
 
         clearAuthError();
     }
@@ -200,7 +208,7 @@
         await loadUsers();
         const user = findUserByEmail(email);
         if (!user || user.password !== password) {
-            throw new Error('Invalid email or password.');
+            throw new Error(window.GymsharkI18n?.t('error.invalidCredentials') || 'Invalid email or password.');
         }
         setSession(user);
         return user;
@@ -211,13 +219,13 @@
         const normalizedEmail = email.trim().toLowerCase();
 
         if (!firstName.trim() || !lastName.trim()) {
-            throw new Error('Please enter your first and last name.');
+            throw new Error(window.GymsharkI18n?.t('error.nameRequired') || 'Please enter your first and last name.');
         }
         if (password.length < 6) {
-            throw new Error('Password must be at least 6 characters.');
+            throw new Error(window.GymsharkI18n?.t('error.passwordShort') || 'Password must be at least 6 characters.');
         }
         if (findUserByEmail(normalizedEmail)) {
-            throw new Error('An account with this email already exists.');
+            throw new Error(window.GymsharkI18n?.t('error.emailExists') || 'An account with this email already exists.');
         }
 
         const registered = getRegisteredUsers();
@@ -289,24 +297,24 @@
                 <nav class="py-2">
                     <a href="likes.html" class="account-menu-link flex items-center gap-3 px-5 py-3 text-xs font-semibold uppercase tracking-wide text-gray-700 transition hover:bg-gray-50 hover:text-black">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/></svg>
-                        Wishlist
+                        <span data-i18n="account.wishlist">Wishlist</span>
                     </a>
                     <a href="orders.html" class="account-menu-link flex items-center gap-3 px-5 py-3 text-xs font-semibold uppercase tracking-wide text-gray-700 transition hover:bg-gray-50 hover:text-black">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
-                        My orders
+                        <span data-i18n="account.orders">My orders</span>
                     </a>
                 </nav>
                 <div id="account-logout-section" class="border-t border-gray-100 px-5 py-4">
                     <button type="button" id="account-logout-btn" class="flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 py-2.5 text-xs font-bold uppercase tracking-widest text-gray-700 transition hover:border-red-400 hover:bg-red-50 hover:text-red-600">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-                        Sign out
+                        <span data-i18n="account.signOut">Sign out</span>
                     </button>
                 </div>
                 <div id="account-logout-confirm" class="hidden border-t border-gray-100 px-5 py-4">
-                    <p class="text-center text-xs text-gray-600">Are you sure you want to sign out?</p>
+                    <p class="text-center text-xs text-gray-600" data-i18n="account.signOutConfirm">Are you sure you want to sign out?</p>
                     <div class="mt-3 flex gap-2">
-                        <button type="button" id="account-logout-cancel" class="flex-1 rounded-full border border-gray-300 py-2.5 text-xs font-bold uppercase tracking-wide transition hover:border-black">Cancel</button>
-                        <button type="button" id="account-logout-confirm-btn" class="flex-1 rounded-full bg-red-600 py-2.5 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-red-700">Sign out</button>
+                        <button type="button" id="account-logout-cancel" class="flex-1 rounded-full border border-gray-300 py-2.5 text-xs font-bold uppercase tracking-wide transition hover:border-black" data-i18n="account.cancel">Cancel</button>
+                        <button type="button" id="account-logout-confirm-btn" class="flex-1 rounded-full bg-red-600 py-2.5 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-red-700" data-i18n="account.signOut">Sign out</button>
                     </div>
                 </div>
             </div>
@@ -315,6 +323,7 @@
 
         bindAccountMenuEvents();
         bindProfileButton();
+        window.GymsharkI18n?.apply(document.getElementById('account-menu')?.parentElement);
     }
 
     function updateAccountMenuUI() {
@@ -363,7 +372,7 @@
 
         document.getElementById('account-logout-confirm-btn')?.addEventListener('click', () => {
             logout();
-            window.GymsharkStore?.showToast?.('Signed out successfully');
+            window.GymsharkStore?.showToast?.(window.GymsharkI18n?.t('toast.signedOut') || 'Signed out successfully');
         });
 
         document.addEventListener('click', (event) => {
@@ -427,7 +436,7 @@
                 closeAuthModal();
                 runPendingAction();
             } catch (error) {
-                showAuthError(error.message || 'Something went wrong. Please try again.');
+                showAuthError(error.message || window.GymsharkI18n?.t('error.generic') || 'Something went wrong. Please try again.');
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('opacity-70');
@@ -470,6 +479,11 @@
         bindProfileButton();
 
         document.addEventListener('gymshark:auth-change', updateAccountMenuUI);
+        document.addEventListener('gymshark:lang-change', () => {
+            window.GymsharkI18n?.apply(document.getElementById('auth-modal'));
+            window.GymsharkI18n?.apply(document.getElementById('account-menu')?.parentElement);
+            setActiveTab(activeTab);
+        });
         updateAccountMenuUI();
     }
 

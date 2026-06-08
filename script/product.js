@@ -1,5 +1,7 @@
-const DEFAULT_DESCRIPTION =
-    'Designed for lifting. This piece is made from soft, stretchy fabric built for comfort in and out of the gym.';
+function getDefaultDescription() {
+    return window.GymsharkI18n?.t('product.defaultDescription')
+        || 'Designed for lifting. This piece is made from soft, stretchy fabric built for comfort in and out of the gym.';
+}
 
 const DISPLAY_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
 const OUT_OF_STOCK_SIZE = '3XL';
@@ -49,12 +51,15 @@ async function updateModalContent(category) {
     const firstItemsArray = categoryID.categories[firstKey];
     const secondItemsArray = categoryID.categories[secondKey];
 
+    const translateItem = window.GymsharkI18n?.translateCategoryItem || ((name) => name);
+    const translateSection = window.GymsharkI18n?.translateCategorySection || ((key) => key);
+
     const firstListHTML = firstItemsArray
         .map(
             (itemName) => `
             <li class="py-1 group flex items-center">
                 <a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}">
-                    <h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:translate-x-1">${itemName}</h2>
+                    <h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:translate-x-1">${translateItem(itemName)}</h2>
                 </a>
             </li>`
         )
@@ -65,7 +70,7 @@ async function updateModalContent(category) {
             (itemName) => `
             <li class="py-1 group flex items-center">
                 <a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}">
-                    <h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:translate-x-1">${itemName}</h2>
+                    <h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:translate-x-1">${translateItem(itemName)}</h2>
                 </a>
             </li>`
         )
@@ -74,13 +79,13 @@ async function updateModalContent(category) {
     modalSelector.innerHTML = `
         <div id="category-selector-first">
             <li class="py-1 group flex items-center">
-                <a href="#"><h2 class="text-xs text-black font-bold uppercase">${firstKey}</h2></a>
+                <a href="#"><h2 class="text-xs text-black font-bold uppercase">${translateSection(firstKey)}</h2></a>
             </li>
             <ul>${firstListHTML}</ul>
         </div>
         <div id="category-selector-second">
             <li class="py-1 group flex items-center">
-                <a href="#"><h2 class="text-xs text-black font-bold uppercase">${secondKey}</h2></a>
+                <a href="#"><h2 class="text-xs text-black font-bold uppercase">${translateSection(secondKey)}</h2></a>
             </li>
             <ul>${secondListHTML}</ul>
         </div>`;
@@ -361,12 +366,13 @@ function renderProductDetails(product) {
     if (description) {
         description.textContent = product.description?.trim()
             ? product.description
-            : DEFAULT_DESCRIPTION;
+            : getDefaultDescription();
     }
 
     const xp = document.getElementById('product-xp');
     if (xp && product.price) {
-        xp.textContent = `Purchasing this product earns ${Math.round(product.price * 8)}XP`;
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+        xp.textContent = t('product.xp', { xp: Math.round(product.price * 8) });
     }
 
     document.title = `${product.name || 'Product'} | Gymshark`;
@@ -387,7 +393,7 @@ function initProductActions(product) {
         addBtn.addEventListener('click', () => {
             window.GymsharkAuth.requireAuth(() => {
                 if (!selectedSize) {
-                    window.GymsharkStore.showToast('Please select a size');
+                    window.GymsharkStore.showToast(window.GymsharkI18n?.t('product.selectSizeToast') || 'Please select a size');
                     return;
                 }
 
@@ -396,7 +402,7 @@ function initProductActions(product) {
                     size: selectedSize,
                     color: colors[selectedColorIndex] || colors[0]
                 });
-                window.GymsharkStore.showToast('Added to bag');
+                window.GymsharkStore.showToast(window.GymsharkI18n?.t('product.addedToBag') || 'Added to bag');
             });
         });
     }
@@ -415,6 +421,24 @@ async function initProductPage() {
 
     const lookProducts = await fetchLookProducts(product.id);
     renderLookSection(lookProducts);
+
+    const lookCount = document.getElementById('product-look-count');
+    if (lookCount) {
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+        lookCount.textContent = t('product.productsCount', { count: lookProducts.length });
+    }
 }
 
 initProductPage();
+
+document.addEventListener('gymshark:lang-change', async () => {
+    window.GymsharkI18n?.apply(document);
+    const product = await fetchProduct();
+    renderProductDetails(product);
+    const lookProducts = await fetchLookProducts(product.id);
+    const lookCount = document.getElementById('product-look-count');
+    if (lookCount) {
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+        lookCount.textContent = t('product.productsCount', { count: lookProducts.length });
+    }
+});

@@ -1,16 +1,23 @@
-const DELIVERY_LABELS = {
-    'nova-poshta': 'Nova Poshta',
-    ukrposhta: 'Ukrposhta'
-};
+function getDeliveryLabels() {
+    const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+    return {
+        'nova-poshta': t('checkout.novaPoshta'),
+        ukrposhta: t('checkout.ukrposhta')
+    };
+}
 
-const PAYMENT_LABELS = {
-    cash: 'Cash on delivery',
-    card: 'Card payment'
-};
+function getPaymentLabels() {
+    const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+    return {
+        cash: t('checkout.cashOnDelivery'),
+        card: t('checkout.cardPayment')
+    };
+}
 
 function formatDate(iso) {
     try {
-        return new Date(iso).toLocaleDateString('en-GB', {
+        const locale = window.GymsharkI18n?.getLang?.() === 'uk' ? 'uk-UA' : 'en-GB';
+        return new Date(iso).toLocaleDateString(locale, {
             day: 'numeric',
             month: 'short',
             year: 'numeric',
@@ -38,6 +45,10 @@ function renderOrders() {
         return;
     }
 
+    const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+    const deliveryLabels = getDeliveryLabels();
+    const paymentLabels = getPaymentLabels();
+
     empty.classList.add('hidden');
     list.innerHTML = orders
         .map(
@@ -51,9 +62,9 @@ function renderOrders() {
                 <p class="text-sm font-bold">US$${Number(order.total || 0).toFixed(0)}</p>
             </div>
             <div class="mt-4 grid gap-2 text-xs text-gray-600 sm:grid-cols-2">
-                <p><span class="font-semibold text-black">Delivery:</span> ${DELIVERY_LABELS[order.delivery] || order.delivery}</p>
-                <p><span class="font-semibold text-black">Payment:</span> ${PAYMENT_LABELS[order.payment] || order.payment}</p>
-                <p class="sm:col-span-2"><span class="font-semibold text-black">Address:</span> ${order.customer?.city || ''}, ${order.customer?.address || ''}</p>
+                <p><span class="font-semibold text-black">${t('orders.delivery')}</span> ${deliveryLabels[order.delivery] || order.delivery}</p>
+                <p><span class="font-semibold text-black">${t('orders.payment')}</span> ${paymentLabels[order.payment] || order.payment}</p>
+                <p class="sm:col-span-2"><span class="font-semibold text-black">${t('orders.address')}</span> ${order.customer?.city || ''}, ${order.customer?.address || ''}</p>
             </div>
             <ul class="mt-4 divide-y divide-gray-100 border-t border-gray-100 pt-3">
                 ${(order.items || [])
@@ -72,6 +83,10 @@ function renderOrders() {
 }
 
 document.addEventListener('gymshark:auth-change', renderOrders);
+document.addEventListener('gymshark:lang-change', () => {
+    window.GymsharkI18n?.apply(document);
+    renderOrders();
+});
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(renderOrders, 0));

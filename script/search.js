@@ -35,17 +35,19 @@ async function updateModalContent(category) {
     const allKeys = Object.keys(categoryID.categories);
     const firstKey = allKeys[0];
     const secondKey = allKeys[1];
+    const translateItem = window.GymsharkI18n?.translateCategoryItem || ((name) => name);
+    const translateSection = window.GymsharkI18n?.translateCategorySection || ((key) => key);
     
     const firstItemsArray = categoryID.categories[firstKey];
 
     const firstListHTML = firstItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
             return `
-            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${translateItem(itemName)}</h2></a></li>
             `
             }).join(``);
         const firstItems = `
-        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${firstKey}</h2></a></li>
+        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${translateSection(firstKey)}</h2></a></li>
         <ul>${firstListHTML}</ul>
     `;
 
@@ -54,11 +56,11 @@ async function updateModalContent(category) {
     const secondListHTML = secondItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
         return `
-            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${translateItem(itemName)}</h2></a></li>
             `
             }).join(``);
         const secondItems = `
-        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${secondKey}</h2></a></li>
+        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${translateSection(secondKey)}</h2></a></li>
         <ul>${secondListHTML}</ul>
     `;
 
@@ -162,9 +164,9 @@ async function loadProducts () {
     }
     
     catch (error) {
-        productsContainer.innerHTML = 
-        // console.log(error);
-            `<p class="p-20 col-span-4 text-center text-red-500">Downloading error. <br> Please, try to refresh the page.</p>`;
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+        productsContainer.innerHTML =
+            `<p class="p-20 col-span-4 text-center text-red-500">${t('search.downloadError')}</p>`;
     }
 }
 
@@ -307,11 +309,12 @@ function renderPagination(totalPages) {
         `);
     }
 
+    const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
     pagination.innerHTML = `
-        <button type="button" data-page-action="prev" class="h-9 px-3 text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:border-black transition-colors ${currentPage === 1 ? 'opacity-40 cursor-not-allowed' : ''}" ${currentPage === 1 ? 'disabled' : ''}>Prev</button>
+        <button type="button" data-page-action="prev" class="h-9 px-3 text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:border-black transition-colors ${currentPage === 1 ? 'opacity-40 cursor-not-allowed' : ''}" ${currentPage === 1 ? 'disabled' : ''}>${t('search.prev')}</button>
         ${pageButtons.join('')}
-        <button type="button" data-page-action="next" class="h-9 px-3 text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:border-black transition-colors ${currentPage === totalPages ? 'opacity-40 cursor-not-allowed' : ''}" ${currentPage === totalPages ? 'disabled' : ''}>Next</button>
-        <span class="w-full text-center text-xs text-gray-500 mt-2">Page ${currentPage} of ${totalPages}</span>
+        <button type="button" data-page-action="next" class="h-9 px-3 text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:border-black transition-colors ${currentPage === totalPages ? 'opacity-40 cursor-not-allowed' : ''}" ${currentPage === totalPages ? 'disabled' : ''}>${t('search.next')}</button>
+        <span class="w-full text-center text-xs text-gray-500 mt-2">${t('search.pageOf', { current: currentPage, total: totalPages })}</span>
     `;
 
     pagination.querySelectorAll('[data-page]').forEach(button => {
@@ -420,7 +423,8 @@ function setupInitialFiltersFromUrl() {
         activeFilters.searchQuery = qParam.trim();
         const pageTitle = document.getElementById('pageTitle');
         if (pageTitle) {
-            pageTitle.textContent = `SEARCH: "${qParam.trim().toUpperCase()}"`;
+            const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+            pageTitle.textContent = t('search.searchTitle', { query: qParam.trim().toUpperCase() });
         }
     }
 
@@ -478,7 +482,8 @@ function syncFilterInputsWithState() {
 function updateProductsMeta(filteredCount) {
     const countElement = document.getElementById('productsCount');
     if (countElement) {
-        countElement.textContent = `${filteredCount} Products found`;
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+        countElement.textContent = t('search.productsFound', { count: filteredCount });
     }
 }
 
@@ -593,8 +598,11 @@ function renderCategoryContentFilters() {
         return;
     }
 
+    const translateNav = window.GymsharkI18n?.translateNavCategory || ((id) => id.toUpperCase());
+    const translateItem = window.GymsharkI18n?.translateCategoryItem || ((name) => name);
+
     const blockHtml = categories.map(categoryBlock => {
-        const title = categoryBlock.id ? categoryBlock.id.toUpperCase() : 'CATEGORY';
+        const title = categoryBlock.id ? translateNav(categoryBlock.id).toUpperCase() : 'CATEGORY';
         const sections = categoryBlock.categories || {};
         const mergedItems = Object.values(sections).flat();
         const uniqueItems = [...new Set(mergedItems)];
@@ -605,7 +613,7 @@ function renderCategoryContentFilters() {
             return `
                 <label class="flex items-center space-x-3 cursor-pointer group">
                     <input type="checkbox" name="categoryContent" value="${scopedValue}" class="w-4 h-4 border-gray-300 rounded text-black accent-black focus:ring-black cursor-pointer">
-                    <span class="text-sm text-gray-600 group-hover:text-black transition-colors">${itemName}</span>
+                    <span class="text-sm text-gray-600 group-hover:text-black transition-colors">${translateItem(itemName)}</span>
                 </label>
             `;
         }).join('');
@@ -649,10 +657,32 @@ async function bootstrapSearchPage() {
     await loadCategories();
     await loadProducts();
     setupInitialFiltersFromUrl();
+    const pageTitle = document.getElementById('pageTitle');
+    if (pageTitle && !activeFilters.searchQuery) {
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+        pageTitle.textContent = t('search.pageTitle');
+    }
     attachFiltersHandlers();
     await initCategoryContentFilters();
     applyFiltersAndRender();
 }
 
 bootstrapSearchPage();
+
+document.addEventListener('gymshark:lang-change', async () => {
+    const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+    window.GymsharkI18n?.apply(document);
+    const pageTitle = document.getElementById('pageTitle');
+    if (pageTitle) {
+        pageTitle.textContent = activeFilters.searchQuery
+            ? t('search.searchTitle', { query: activeFilters.searchQuery.toUpperCase() })
+            : t('search.pageTitle');
+    }
+    await initCategoryContentFilters();
+    applyFiltersAndRender();
+    const openCategory = document.querySelector('[data-category]:hover');
+    if (openCategory) {
+        updateModalContent(openCategory.getAttribute('data-category'));
+    }
+});
 

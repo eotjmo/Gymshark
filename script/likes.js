@@ -23,7 +23,8 @@ function renderLikesPage() {
 
     const greeting = document.getElementById('likes-user-greeting');
     if (greeting) {
-        greeting.textContent = `Signed in as ${user.firstName} ${user.lastName}`;
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+        greeting.textContent = t('likes.signedIn', { name: `${user.firstName} ${user.lastName}` });
     }
 
     const likeIds = window.GymsharkStore.getLikes();
@@ -70,6 +71,10 @@ function renderLikesPage() {
 
 document.addEventListener('gymshark:auth-change', renderLikesPage);
 document.addEventListener('gymshark:store-change', renderLikesPage);
+document.addEventListener('gymshark:lang-change', () => {
+    window.GymsharkI18n?.apply(document);
+    renderLikesPage();
+});
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {

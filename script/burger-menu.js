@@ -11,54 +11,55 @@
             <div id="mobile-menu-backdrop" class="absolute inset-0 bg-black/50"></div>
             <aside id="mobile-menu-panel" class="absolute left-0 top-0 flex h-full w-[min(320px,88vw)] max-w-full -translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out">
                 <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-                    <span class="text-xs font-bold uppercase tracking-widest">Menu</span>
-                    <button type="button" id="mobile-menu-close" class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition hover:border-black hover:text-black" aria-label="Close menu">
+                    <span class="text-xs font-bold uppercase tracking-widest" data-i18n="mobile.menu">Menu</span>
+                    <button type="button" id="mobile-menu-close" class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition hover:border-black hover:text-black" data-i18n-aria="aria.closeMenu" aria-label="Close menu">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
                     </button>
                 </div>
                 <nav class="flex-1 overflow-y-auto px-5 py-6">
-                    <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">Shop</p>
+                    <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-gray-400" data-i18n="mobile.shop">Shop</p>
                     <ul class="space-y-1">
-                        <li><a href="search.html?category=women" class="mobile-menu-link block rounded-md px-3 py-3 text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50">Women</a></li>
-                        <li><a href="search.html?category=men" class="mobile-menu-link block rounded-md px-3 py-3 text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50">Men</a></li>
-                        <li><a href="search.html?category=accessories" class="mobile-menu-link block rounded-md px-3 py-3 text-sm font-semibold uppercase tracking-wide text-red-500 transition hover:bg-gray-50">Accessories</a></li>
-                        <li><a href="search.html" class="mobile-menu-link block rounded-md px-3 py-3 text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50">All Products</a></li>
+                        <li><a href="search.html?category=women" class="mobile-menu-link block rounded-md px-3 py-3 text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50" data-i18n="nav.women">Women</a></li>
+                        <li><a href="search.html?category=men" class="mobile-menu-link block rounded-md px-3 py-3 text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50" data-i18n="nav.men">Men</a></li>
+                        <li><a href="search.html?category=accessories" class="mobile-menu-link block rounded-md px-3 py-3 text-sm font-semibold uppercase tracking-wide text-red-500 transition hover:bg-gray-50" data-i18n="nav.accessories">Accessories</a></li>
+                        <li><a href="search.html" class="mobile-menu-link block rounded-md px-3 py-3 text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50" data-i18n="mobile.allProducts">All Products</a></li>
                     </ul>
                     <hr class="my-6 border-gray-100">
-                    <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">Quick actions</p>
+                    <p class="mb-3 text-[10px] font-bold uppercase tracking-widest text-gray-400" data-i18n="mobile.quickActions">Quick actions</p>
                     <ul class="space-y-1">
                         <li><button type="button" id="mobile-menu-search" class="mobile-menu-link flex w-full items-center gap-3 rounded-md px-3 py-3 text-left text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50">
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                            Search
+                            <span data-i18n="mobile.search">Search</span>
                         </button></li>
                         <li><button type="button" id="mobile-menu-wishlist" class="mobile-menu-link flex w-full items-center gap-3 rounded-md px-3 py-3 text-left text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50">
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/></svg>
-                            Wishlist
+                            <span data-i18n="mobile.wishlist">Wishlist</span>
                         </button></li>
                         <li><button type="button" id="mobile-menu-cart" class="mobile-menu-link flex w-full items-center gap-3 rounded-md px-3 py-3 text-left text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50">
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.2236 12.5257C19.6384 9.40452 19.3458 7.84393 18.2349 6.92196C17.124 6 15.5362 6 12.3606 6H11.6394C8.46386 6 6.87608 6 5.76518 6.92196"/><path d="M9 6V5a3 3 0 1 1 6 0v1"/></svg>
-                            Bag
+                            <span data-i18n="mobile.bag">Bag</span>
                         </button></li>
                         <li><button type="button" id="mobile-menu-account" class="mobile-menu-link flex w-full items-center gap-3 rounded-md px-3 py-3 text-left text-sm font-semibold uppercase tracking-wide transition hover:bg-gray-50">
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.16 10.87C6.45 10.79 4.56 8.84 4.56 6.44 4.56 3.99 6.54 2 9 2c2.45 0 4.44 1.99 4.44 4.44"/><path d="M4.16 14.56C1.74 16.18 1.74 18.82 4.16 20.43c2.75 1.84 7.26 1.84 10.01 0"/></svg>
-                            Account
+                            <span data-i18n="mobile.account">Account</span>
                         </button></li>
                     </ul>
                     <hr class="my-6 border-gray-100">
                     <div id="mobile-menu-auth-actions" class="flex flex-col gap-2">
-                        <button type="button" data-auth-open="login" class="w-full rounded-full border border-black py-3 text-xs font-bold uppercase tracking-widest transition hover:bg-black hover:text-white">Sign in</button>
-                        <button type="button" data-auth-open="register" class="w-full rounded-full bg-black py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800">Create account</button>
+                        <button type="button" data-auth-open="login" class="w-full rounded-full border border-black py-3 text-xs font-bold uppercase tracking-widest transition hover:bg-black hover:text-white" data-i18n="mobile.signIn">Sign in</button>
+                        <button type="button" data-auth-open="register" class="w-full rounded-full bg-black py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800" data-i18n="mobile.createAccount">Create account</button>
                     </div>
                     <p id="mobile-menu-user-greeting" class="hidden text-sm font-semibold text-gray-700"></p>
                 </nav>
                 <div class="border-t border-gray-100 px-5 py-4">
-                    <a href="index.html" class="text-[10px] font-bold uppercase tracking-widest text-gray-500 transition hover:text-black">Gymshark Home</a>
+                    <a href="index.html" class="text-[10px] font-bold uppercase tracking-widest text-gray-500 transition hover:text-black" data-i18n="mobile.home">Gymshark Home</a>
                 </div>
             </aside>
         </div>`
         );
 
         bindMobileMenuEvents();
+        window.GymsharkI18n?.apply(document.getElementById('mobile-menu'));
     }
 
     function openMobileMenu() {
@@ -155,9 +156,10 @@
         toggle.addEventListener('click', () => {
             const isHidden = sidebar.classList.contains('max-lg:hidden');
             sidebar.classList.toggle('max-lg:hidden', !isHidden);
-            toggle.querySelector('[data-label]')?.replaceChildren(
-                document.createTextNode(isHidden ? 'Hide Filters' : 'Filter & Sort')
-            );
+            const labelEl = toggle.querySelector('[data-label]');
+            if (labelEl) {
+                labelEl.textContent = window.GymsharkI18n?.t(isHidden ? 'mobile.hideFilters' : 'mobile.filterSort') || (isHidden ? 'Hide Filters' : 'Filter & Sort');
+            }
             toggle.classList.toggle('border-black', isHidden);
         });
     }
@@ -172,7 +174,7 @@
         }
         if (greeting) {
             if (user) {
-                greeting.textContent = `Hi, ${user.firstName}`;
+                greeting.textContent = window.GymsharkI18n?.t('mobile.hi', { name: user.firstName }) || `Hi, ${user.firstName}`;
                 greeting.classList.remove('hidden');
             } else {
                 greeting.textContent = '';
@@ -188,6 +190,10 @@
         updateMobileMenuAuthUI();
 
         document.addEventListener('gymshark:auth-change', updateMobileMenuAuthUI);
+        document.addEventListener('gymshark:lang-change', () => {
+            window.GymsharkI18n?.apply(document.getElementById('mobile-menu'));
+            updateMobileMenuAuthUI();
+        });
 
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') closeMobileMenu();

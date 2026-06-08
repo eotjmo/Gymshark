@@ -43,11 +43,11 @@
                     <input
                         id="header-search-input"
                         type="search"
-                        placeholder="What are you looking for today?"
+                        data-i18n-placeholder="search.placeholder" placeholder="What are you looking for today?"
                         class="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-gray-400"
                         autocomplete="off"
                     >
-                    <button type="button" id="header-search-close" class="shrink-0 text-xs font-semibold uppercase tracking-wide text-gray-500 transition hover:text-black">Close</button>
+                    <button type="button" id="header-search-close" class="shrink-0 text-xs font-semibold uppercase tracking-wide text-gray-500 transition hover:text-black" data-i18n="search.close">Close</button>
                 </div>
                 <div id="header-search-results" class="mx-auto max-h-[min(60vh,420px)] max-w-screen-xl overflow-y-auto border-t border-gray-100 px-6 py-2"></div>
             </div>
@@ -55,30 +55,32 @@
         );
 
         bindSearchEvents();
+        window.GymsharkI18n?.apply(document.getElementById('header-search-overlay'));
     }
 
     function renderResults(query) {
         const container = document.getElementById('header-search-results');
         if (!container) return;
 
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
         const results = searchProducts(query);
 
         if (!query.trim()) {
             container.innerHTML = `
-                <p class="py-6 text-center text-xs text-gray-400">Start typing to search products…</p>`;
+                <p class="py-6 text-center text-xs text-gray-400">${t('search.startTyping')}</p>`;
             return;
         }
 
         if (!results.length) {
             container.innerHTML = `
-                <p class="py-8 text-center text-sm text-gray-500">No products found for "<span class="font-semibold text-black">${query.trim()}</span>"</p>
-                <p class="pb-6 text-center text-xs text-gray-400">Try another keyword or browse all products.</p>`;
+                <p class="py-8 text-center text-sm text-gray-500">${t('search.noResults', { query: query.trim() })}</p>
+                <p class="pb-6 text-center text-xs text-gray-400">${t('search.tryAnother')}</p>`;
             return;
         }
 
         const limited = results.slice(0, 6);
         container.innerHTML = `
-            <p class="py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-400">${results.length} result${results.length === 1 ? '' : 's'}</p>
+            <p class="py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-400">${results.length === 1 ? t('search.result', { count: results.length }) : t('search.results', { count: results.length })}</p>
             <ul class="divide-y divide-gray-100 pb-4">
                 ${limited
                     .map(
@@ -98,7 +100,7 @@
             </ul>
             ${
                 results.length > 6
-                    ? `<button type="button" id="header-search-view-all" class="mb-4 w-full border border-gray-200 py-3 text-xs font-bold uppercase tracking-wide transition hover:border-black">View all ${results.length} results</button>`
+                    ? `<button type="button" id="header-search-view-all" class="mb-4 w-full border border-gray-200 py-3 text-xs font-bold uppercase tracking-wide transition hover:border-black">${t('search.viewAllResults', { count: results.length })}</button>`
                     : ''
             }`;
 
@@ -169,6 +171,13 @@
     async function init() {
         await loadProducts();
         bindSearchTrigger();
+        document.addEventListener('gymshark:lang-change', () => {
+            window.GymsharkI18n?.apply(document.getElementById('header-search-overlay'));
+            const input = document.getElementById('header-search-input');
+            if (input && !document.getElementById('header-search-overlay')?.classList.contains('hidden')) {
+                renderResults(input.value);
+            }
+        });
     }
 
     if (document.readyState === 'loading') {

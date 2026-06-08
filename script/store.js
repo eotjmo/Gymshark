@@ -149,23 +149,24 @@
             <div id="cart-drawer-backdrop" class="absolute inset-0 bg-black/50"></div>
             <aside class="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
                 <div class="flex items-center justify-between border-b border-gray-200 px-6 py-5">
-                    <h2 class="text-sm font-bold uppercase tracking-wider">Your Bag</h2>
-                    <button type="button" id="cart-drawer-close" class="flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-black" aria-label="Close bag">
+                    <h2 class="text-sm font-bold uppercase tracking-wider" data-i18n="cart.yourBag">Your Bag</h2>
+                    <button type="button" id="cart-drawer-close" class="flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-black" data-i18n-aria="aria.closeBag" aria-label="Close bag">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
                     </button>
                 </div>
                 <div id="cart-drawer-items" class="flex-1 overflow-y-auto px-6 py-4"></div>
                 <div class="border-t border-gray-200 px-6 py-5">
                     <div class="mb-4 flex items-center justify-between text-sm">
-                        <span class="font-semibold uppercase tracking-wide">Subtotal</span>
+                        <span class="font-semibold uppercase tracking-wide" data-i18n="cart.subtotal">Subtotal</span>
                         <span id="cart-drawer-total" class="font-bold">US$0</span>
                     </div>
-                    <button type="button" id="cart-checkout-btn" class="w-full rounded-full bg-black py-3.5 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800">Checkout</button>
+                    <button type="button" id="cart-checkout-btn" class="w-full rounded-full bg-black py-3.5 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800" data-i18n="cart.checkout">Checkout</button>
                 </div>
             </aside>
         </div>`;
 
         document.body.insertAdjacentHTML('beforeend', html);
+        window.GymsharkI18n?.apply(document.getElementById('cart-drawer'));
 
         document.getElementById('cart-drawer-close')?.addEventListener('click', closeCartDrawer);
         document.getElementById('cart-drawer-backdrop')?.addEventListener('click', closeCartDrawer);
@@ -182,12 +183,14 @@
 
         const cart = getCart();
 
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+
         if (!cart.length) {
             container.innerHTML = `
                 <div class="flex h-full flex-col items-center justify-center py-16 text-center">
                     <svg class="mb-4 h-10 w-10 text-gray-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.2236 12.5257C19.6384 9.40452 19.3458 7.84393 18.2349 6.92196C17.124 6 15.5362 6 12.3606 6H11.6394C8.46386 6 6.87608 6 5.76518 6.92196C4.65428 7.84393 4.36167 9.40452 3.77645 12.5257C2.95353 16.9146 2.54207 19.1091 3.74169 20.5545C4.94131 22 7.17402 22 11.6394 22H12.3606C16.826 22 19.0587 22 20.2584 20.5545C20.9543 19.7159 21.108 18.6252 20.9537 17"/><path d="M9 6V5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5V6"/></svg>
-                    <p class="text-sm font-semibold uppercase tracking-wide">Your bag is empty</p>
-                    <p class="mt-2 text-xs text-gray-500">Add items to get started.</p>
+                    <p class="text-sm font-semibold uppercase tracking-wide">${t('cart.empty')}</p>
+                    <p class="mt-2 text-xs text-gray-500">${t('cart.emptyHint')}</p>
                 </div>`;
             totalEl.textContent = 'US$0';
             return;
@@ -204,9 +207,9 @@
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <p class="text-xs font-bold uppercase">${item.name}</p>
-                            <p class="mt-1 text-[11px] text-gray-500">${item.color} · Size ${item.size}</p>
+                            <p class="mt-1 text-[11px] text-gray-500">${item.color} · ${t('cart.size')} ${item.size}</p>
                         </div>
-                        <button type="button" data-remove-cart="${item.id}" class="text-gray-400 transition hover:text-black" aria-label="Remove item">
+                        <button type="button" data-remove-cart="${item.id}" class="text-gray-400 transition hover:text-black" aria-label="${t('aria.removeItem')}">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
                         </button>
                     </div>
@@ -332,7 +335,8 @@
         button.classList.toggle('border-red-400', liked);
         button.innerHTML = getLikeButtonSvg(liked);
         button.setAttribute('aria-pressed', liked ? 'true' : 'false');
-        button.setAttribute('aria-label', liked ? 'Remove from wishlist' : 'Add to wishlist');
+        const t = window.GymsharkI18n?.t.bind(window.GymsharkI18n) || ((key) => key);
+        button.setAttribute('aria-label', liked ? t('aria.removeWishlist') : t('aria.addWishlist'));
     }
 
     function syncAllLikeButtons() {
@@ -395,6 +399,12 @@
 
         document.addEventListener('gymshark:auth-change', () => {
             updateHeaderBadges();
+            renderCartDrawer();
+            syncAllLikeButtons();
+        });
+
+        document.addEventListener('gymshark:lang-change', () => {
+            window.GymsharkI18n?.apply(document.getElementById('cart-drawer'));
             renderCartDrawer();
             syncAllLikeButtons();
         });

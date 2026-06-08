@@ -12,14 +12,14 @@
         .product-card .product-image { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
     </style>
 </head>
-<body class="flex min-h-screen flex-col bg-white font-sans text-black">
+<body class="flex min-h-screen flex-col bg-white font-sans text-black" data-page-title-key="title.wishlist">
     <header class="sticky top-0 z-[110] border-b border-gray-100 bg-white">
         <nav class="grid grid-cols-[auto_1fr_auto] items-center gap-2 px-3 py-3 lg:px-4 lg:py-4">
             <div class="flex items-center gap-2">
-                <button id="header-burger-btn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 text-black transition hover:border-black" aria-label="Open menu" aria-expanded="false">
+                <button id="header-burger-btn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 text-black transition hover:border-black" data-i18n-aria="aria.openMenu" aria-label="Open menu" aria-expanded="false">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
-                <a href="index.html" class="hidden lg:inline-block ml-2 text-xs font-semibold uppercase tracking-wide hover:underline">← Home</a>
+                <a href="index.html" class="hidden lg:inline-block ml-2 text-xs font-semibold uppercase tracking-wide hover:underline" data-i18n="likes.home">← Home</a>
             </div>
             <a href="index.html" class="justify-self-center text-xs font-bold uppercase tracking-widest">Gymshark</a>
             <div class="flex items-center justify-end gap-2 sm:gap-4 lg:mr-2">
@@ -37,12 +37,12 @@
     </header>
 
     <main class="mx-auto w-full max-w-screen-xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-        <h1 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide">Your Wishlist</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold uppercase tracking-wide" data-i18n="likes.title">Your Wishlist</h1>
         <p id="likes-user-greeting" class="mt-2 text-sm text-gray-600"></p>
         <div id="likes-empty" class="hidden py-20 text-center">
-            <p class="text-sm font-semibold uppercase tracking-wide">No saved items yet</p>
-            <p class="mt-2 text-xs text-gray-500">Tap the heart on any product to save it here.</p>
-            <a href="search.html" class="mt-6 inline-block rounded-full bg-black px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800">Shop now</a>
+            <p class="text-sm font-semibold uppercase tracking-wide" data-i18n="likes.empty">No saved items yet</p>
+            <p class="mt-2 text-xs text-gray-500" data-i18n="likes.emptyHint">Tap the heart on any product to save it here.</p>
+            <a href="search.html" class="mt-6 inline-block rounded-full bg-black px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800" data-i18n="likes.shopNow">Shop now</a>
         </div>
         <section id="likes-grid" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-4"></section>
     </main>
@@ -56,6 +56,7 @@
             }
         };
     </script>
+    <script src="../script/i18n.js"></script>
     <script src="../script/auth.js"></script>
     <script src="../script/store.js"></script>
     <script src="../script/checkout.js"></script>

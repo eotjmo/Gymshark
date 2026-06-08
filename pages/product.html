@@ -9,32 +9,32 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
-<body class="flex flex-col min-h-screen bg-white text-black">
+<body class="flex flex-col min-h-screen bg-white text-black" data-page-title-key="title.product">
     <header class="sticky top-0 z-[110] bg-white w-full flex flex-col">
         <div id="header-first-list" class="bg-gray-100 transition-all duration-300 overflow-hidden opacity-100">
           <div id="header-promo" class="flex w-full items-center justify-center px-3 py-2 min-h-[36px] lg:px-6 lg:py-0 lg:h-[40px]">
             <a href="" class="block w-full max-w-3xl text-center">
               <h2 id="header-promo-text" class="text-[9px] font-medium leading-snug sm:text-[10px] sm:leading-normal lg:whitespace-nowrap">
-                <span class="sm:hidden">10% off your first order — sign up to our emails ✉️</span>
-                <span class="hidden sm:inline">Get 10% off your first order when you sign up to our emails ✉️</span>
+                <span class="sm:hidden" data-i18n="promo.short">10% off your first order — sign up to our emails ✉️</span>
+                <span class="hidden sm:inline" data-i18n="promo.full">Get 10% off your first order when you sign up to our emails ✉️</span>
               </h2>
             </a>
           </div>
         </div>
        <nav id="header-main-list" class="grid grid-cols-[auto_1fr_auto] lg:grid-cols-3 items-center gap-2 lg:gap-6 bg-white px-3 py-3 lg:p-[16px]">
         <div class="flex items-center gap-2 lg:contents">
-          <button id="header-burger-btn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 text-black transition hover:border-black" aria-label="Open menu" aria-expanded="false">
+          <button id="header-burger-btn" type="button" class="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 text-black transition hover:border-black" data-i18n-aria="aria.openMenu" aria-label="Open menu" aria-expanded="false">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         <nav id="header-category-list" class="hidden lg:flex flex-row gap-6">
           <span class="flex justify-center items-center lg:ml-5">
-            <a href="#" data-category="women" class="nav-link"><h2 class="text-xs">Women</h2></a>
+            <a href="#" data-category="women" class="nav-link"><h2 class="text-xs" data-i18n="nav.women">Women</h2></a>
           </span>
           <span class="flex justify-center items-center">
-            <a href="#" data-category="men" class="nav-link"><h2 class="text-xs">Men</h2></a>
+            <a href="#" data-category="men" class="nav-link"><h2 class="text-xs" data-i18n="nav.men">Men</h2></a>
           </span>
           <span class="flex justify-center items-center">
-            <a href="#" data-category="accessories" class="nav-link text-red-500"><h2 class="text-xs">Accessories</h2></a>
+            <a href="#" data-category="accessories" class="nav-link text-red-500"><h2 class="text-xs" data-i18n="nav.accessories">Accessories</h2></a>
           </span>
           <!-- <span class="flex justify-center items-center">
             <a href="#" data-category="sale" class="nav-link"><h2 class="text-xs ">Sale</h2></a>
@@ -92,9 +92,9 @@
                 -311 641 80 1393 792 1521 116 21 312 12 435 -20z"/>
               </g>
             </svg></i>
-            <h3 class="hidden md:block text-xs text-gray-500 truncate">What are you looking for today?</h3>
+            <h3 class="hidden md:block text-xs text-gray-500 truncate" data-i18n="search.placeholder">What are you looking for today?</h3>
           </button>
-            <button id="header-search-btn-mobile" type="button" class="hidden h-10 w-10 items-center justify-center rounded-full bg-gray-100" aria-label="Search">
+            <button id="header-search-btn-mobile" type="button" class="hidden h-10 w-10 items-center justify-center rounded-full bg-gray-100" data-i18n-aria="aria.search" aria-label="Search">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </button>
             <a href="" id="header-likes" class="hidden lg:inline-flex">
@@ -198,7 +198,7 @@
                     type="button"
                     id="gallery-scroll-up"
                     class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-black shadow-sm transition hover:bg-white"
-                    aria-label="Scroll gallery up"
+                    data-i18n-aria="aria.scrollGalleryUp" aria-label="Scroll gallery up"
                 >
                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>
                 </button>
@@ -209,7 +209,7 @@
                     type="button"
                     id="gallery-scroll-down"
                     class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-black shadow-sm transition hover:bg-white"
-                    aria-label="Scroll gallery down"
+                    data-i18n-aria="aria.scrollGalleryDown" aria-label="Scroll gallery down"
                 >
                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
@@ -231,7 +231,7 @@
             class="flex-[0.85] w-full lg:max-w-[420px] shrink-0 border-t lg:border-t-0 lg:border-l border-gray-100 bg-white px-6 py-8 lg:px-8 lg:py-10 lg:sticky lg:top-[var(--product-header-offset,104px)] lg:self-start lg:max-h-[calc(100vh-var(--product-header-offset,104px))] lg:overflow-y-auto"
         >
             <div id="product-new-badge" class="hidden mb-4">
-                <span class="inline-block border border-black px-2 py-0.5 text-[10px] font-bold tracking-widest">NEW</span>
+                <span class="inline-block border border-black px-2 py-0.5 text-[10px] font-bold tracking-widest" data-i18n="product.new">NEW</span>
             </div>
 
             <h1 id="product-title" class="text-xl font-bold uppercase tracking-wide leading-tight"></h1>
@@ -239,18 +239,18 @@
             <p id="product-price" class="mt-3 text-base font-bold"></p>
 
             <div class="mt-5 flex gap-3">
-                <button type="button" id="product-wishlist-btn" class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-black transition hover:border-black" aria-label="Add to wishlist"></button>
-                <button type="button" class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-black transition hover:border-black" aria-label="Share product">
+                <button type="button" id="product-wishlist-btn" class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-black transition hover:border-black" data-i18n-aria="aria.addWishlist" aria-label="Add to wishlist"></button>
+                <button type="button" class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-black transition hover:border-black" data-i18n-aria="aria.shareProduct" aria-label="Share product">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>
                 </button>
             </div>
 
             <p id="product-description" class="mt-6 text-sm leading-relaxed text-gray-800"></p>
-            <button type="button" class="mt-2 text-sm underline underline-offset-2">Learn more</button>
+            <button type="button" class="mt-2 text-sm underline underline-offset-2" data-i18n="product.learnMore">Learn more</button>
 
             <div class="mt-6 bg-gray-100 px-4 py-5 text-center">
-                <p class="text-xs font-bold uppercase tracking-wide">Built to make history</p>
-                <p class="mt-2 text-[11px] leading-relaxed text-gray-700">GSLC. Shape the new era in the premium lifter&apos;s collection.</p>
+                <p class="text-xs font-bold uppercase tracking-wide" data-i18n="product.builtHistory">Built to make history</p>
+                <p class="mt-2 text-[11px] leading-relaxed text-gray-700" data-i18n="product.gslc">GSLC. Shape the new era in the premium lifter&apos;s collection.</p>
             </div>
 
             <div class="mt-8">
@@ -261,10 +261,10 @@
 
             <div class="mt-8">
                 <div class="mb-3 flex items-center justify-between text-xs">
-                    <span class="text-gray-500">Select a size</span>
+                    <span class="text-gray-500" data-i18n="product.selectSize">Select a size</span>
                     <button type="button" class="flex items-center gap-1 underline underline-offset-2">
                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M7 21h10"/></svg>
-                        Size Guide
+                        <span data-i18n="product.sizeGuide">Size Guide</span>
                     </button>
                 </div>
                 <div id="product-sizes" class="flex overflow-hidden rounded-md border border-gray-200"></div>
@@ -275,32 +275,32 @@
                 id="product-add-to-bag-btn"
                 class="mt-8 w-full rounded-full bg-black py-4 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-neutral-800"
             >
-                Add to bag
+                <span data-i18n="product.addToBag">Add to bag</span>
             </button>
 
             <div class="mt-6 space-y-5 rounded-md border border-gray-200 p-5 text-sm">
                 <div class="flex gap-3">
                     <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
                     <div>
-                        <p class="underline underline-offset-2">Unlock Access to Exclusive Rewards &amp; Benefits</p>
+                        <p class="underline underline-offset-2" data-i18n="product.rewards">Unlock Access to Exclusive Rewards &amp; Benefits</p>
                         <p id="product-xp" class="mt-1 text-xs text-gray-500">Purchasing this product earns 320XP</p>
                     </div>
                 </div>
                 <div class="flex gap-3">
                     <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                    <p class="text-gray-800">Prices &amp; thresholds vary. Refer to our delivery information</p>
+                    <p class="text-gray-800" data-i18n="product.deliveryInfo">Prices &amp; thresholds vary. Refer to our delivery information</p>
                 </div>
                 <div class="flex gap-3">
                     <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11"/><path d="M15 18H9"/><path d="M19 18h2v3h-2z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
-                    <p class="text-gray-800">Express Delivery Available</p>
+                    <p class="text-gray-800" data-i18n="product.express">Express Delivery Available</p>
                 </div>
             </div>
 
             <div class="mt-6 rounded-md border border-gray-200 p-4">
                 <button type="button" class="flex w-full items-center justify-between text-left">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wide">Get the look</span>
-                        <span class="ml-2 text-xs text-gray-500">2 Products</span>
+                        <span class="text-xs font-bold uppercase tracking-wide" data-i18n="product.getLook">Get the look</span>
+                        <span class="ml-2 text-xs text-gray-500" id="product-look-count">2 Products</span>
                     </div>
                     <svg class="h-4 w-4 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
@@ -312,7 +312,7 @@
     <button
         type="button"
         class="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-black text-white shadow-lg lg:bottom-8 lg:right-8"
-        aria-label="Open chat"
+        data-i18n-aria="aria.openChat" aria-label="Open chat"
     >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
     </button>
@@ -324,35 +324,35 @@
         <div class="grid grid-cols-2 md:grid-cols-3 gap-10 justify-center max-w-2xl mx-auto">
     
           <section id="footer-help">
-            <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase">HELP</h3>
+            <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase" data-i18n="footer.help">HELP</h3>
             <div class="flex flex-col gap-2 text-gray-500 font-bold text-[10px]">
-              <a href="#" class="hover:text-black transition-colors">FAQ</a>
-              <a href="#" class="hover:text-black transition-colors">Delivery Information</a>
-              <a href="#" class="hover:text-black transition-colors">Returns Policy</a>
-              <a href="#" class="hover:text-black transition-colors">Make A Return</a>
-              <a href="#" class="hover:text-black transition-colors">Orders</a>
-              <a href="#" class="hover:text-black transition-colors">Submit a Fake</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.faq">FAQ</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.delivery">Delivery Information</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.returns">Returns Policy</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.makeReturn">Make A Return</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.orders">Orders</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.submitFake">Submit a Fake</a>
             </div>
           </section>
 
           <section id="footer-myaccount">     
-            <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase">MY ACCOUNT</h3>
+            <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase" data-i18n="footer.myAccount">MY ACCOUNT</h3>
             <div class="flex flex-col gap-2 text-gray-500 font-bold text-[10px]">
-              <a href="#" data-auth-open="login" class="hover:text-black transition-colors">Login</a>
-              <a href="#" data-auth-open="register" class="hover:text-black transition-colors">Register</a>
+              <a href="#" data-auth-open="login" class="hover:text-black transition-colors" data-i18n="footer.login">Login</a>
+              <a href="#" data-auth-open="register" class="hover:text-black transition-colors" data-i18n="footer.register">Register</a>
             </div>
           </section>
 
           <section id="footer-pages">
-            <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase">PAGES</h3>
+            <h3 class="text-black font-bold text-[12px] mb-4 tracking-wider uppercase" data-i18n="footer.pages">PAGES</h3>
             <div class="flex flex-col gap-2 text-gray-500 font-bold text-[10px]"> 
-              <a href="#" class="hover:text-black transition-colors">Gymshark Central</a>
-              <a href="#" class="hover:text-black transition-colors">Gymshark Loyalty</a>
-              <a href="#" class="hover:text-black transition-colors">Careers</a>
-              <a href="#" class="hover:text-black transition-colors">About Us</a>
-              <a href="#" class="hover:text-black transition-colors">Student Discount</a>
-              <a href="#" class="hover:text-black transition-colors">Training App</a>
-              <a href="#" class="hover:text-black transition-colors">Factory List</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.central">Gymshark Central</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.loyalty">Gymshark Loyalty</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.careers">Careers</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.about">About Us</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.student">Student Discount</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.trainingApp">Training App</a>
+              <a href="#" class="hover:text-black transition-colors" data-i18n="footer.factory">Factory List</a>
             </div>
           </section>
         </div>
@@ -383,14 +383,14 @@
       <hr class="w-full border-t border-gray-300 mt-4 mb-0" />
       <div id="footer-end" class="flex flex-row justify-between mt-5">
         <div id="footer-copyright" class="flex flex-row flex-wrap ml-5 mt-3 justify-start" >
-          <h3 class="text-gray-800 text-xs">© 2026 | Gymshark Limited | All Rights Reserved. | We Do Gym.</h3>
+          <h3 class="text-gray-800 text-xs" data-i18n="footer.copyright">© 2026 | Gymshark Limited | All Rights Reserved. | We Do Gym.</h3>
         </div>
         <container id="footer-legal" class="mr-5 mt-3 flex flex-row mr-5 gap-1 text-gray-500 font-bold text-xs gap-3">
-          <a href="#" class="hover:text-black transition-colors">Terms and Conditions</a>
-          <a href="#" class="hover:text-black transition-colors">Terms of Use</a>
-          <a href="#" class="hover:text-black transition-colors">Privacy Notice</a>
-          <a href="#" class="hover:text-black transition-colors">Cookie Policy</a>
-          <a href="#" class="hover:text-black transition-colors">Modern Slavery</a>
+          <a href="#" class="hover:text-black transition-colors" data-i18n="footer.terms">Terms and Conditions</a>
+          <a href="#" class="hover:text-black transition-colors" data-i18n="footer.termsUse">Terms of Use</a>
+          <a href="#" class="hover:text-black transition-colors" data-i18n="footer.privacy">Privacy Notice</a>
+          <a href="#" class="hover:text-black transition-colors" data-i18n="footer.cookies">Cookie Policy</a>
+          <a href="#" class="hover:text-black transition-colors" data-i18n="footer.slavery">Modern Slavery</a>
         </container>
       </div>
     </footer>
@@ -406,6 +406,7 @@
             }
         };
     </script>
+    <script src="../script/i18n.js"></script>
     <script src="../script/auth.js"></script>
     <script src="../script/store.js"></script>
     <script src="../script/checkout.js"></script>

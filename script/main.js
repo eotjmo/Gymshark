@@ -42,17 +42,19 @@ async function updateModalContent(category) {
     const allKeys = Object.keys(categoryID.categories);
     const firstKey = allKeys[0];
     const secondKey = allKeys[1];
+    const translateItem = window.GymsharkI18n?.translateCategoryItem || ((name) => name);
+    const translateSection = window.GymsharkI18n?.translateCategorySection || ((key) => key);
     
     const firstItemsArray = categoryID.categories[firstKey];
 
     const firstListHTML = firstItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
             return `
-            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${translateItem(itemName)}</h2></a></li>
             `
             }).join(``);
         const firstItems = `
-        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${firstKey}</h2></a></li>
+        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${translateSection(firstKey)}</h2></a></li>
         <ul>${firstListHTML}</ul>
     `;
 
@@ -61,11 +63,11 @@ async function updateModalContent(category) {
     const secondListHTML = secondItemsArray.map(itemName => {
         const items = categoryID.categories[allKeys[0]];
         return `
-            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${itemName}</h2></a></li>
+            <li class="py-1 py-1 group flex items-center"><a href="search.html?category=${category}&content=${category}:${createSlug(itemName)}"><h2 class="text-xs text-black transition-all duration-100 ease-in-out group-hover:text-black group-hover:translate-x-1">${translateItem(itemName)}</h2></a></li>
             `
             }).join(``);
         const secondItems = `
-        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${secondKey}</h2></a></li>
+        <li class="py-1 py-1 group flex items-center"><a href=""><h2 class="text-xs text-black font-bold transition-all duration-100 ease-in-out uppercase group-hover:text-black">${translateSection(secondKey)}</h2></a></li>
         <ul>${secondListHTML}</ul>
     `;
 
@@ -191,3 +193,10 @@ const swiper = new Swiper('.newArrivalsSwiper', {
 loadCategories()
 loadProducts();
 createSlug('HELLOwoR ld');
+
+document.addEventListener('gymshark:lang-change', () => {
+    const openCategory = document.querySelector('[data-category]:hover');
+    if (openCategory) {
+        updateModalContent(openCategory.getAttribute('data-category'));
+    }
+});
